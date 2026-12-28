@@ -8,6 +8,7 @@ and inventory filed by asset. Data is stored in a Google Sheet through a Google 
 |---|---|
 | `index.html` | The whole app (page, styles, logic). Set `apiUrl` near the top to your Web App URL. |
 | `inventory.json` | Item master list (code, description, group, unit) used for the automatic description and the search tab. |
+| `fonts/` (5 `.woff2` files) | Self-hosted typefaces (Barlow Semi Condensed, IBM Plex Mono). Upload the whole folder. |
 | `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` | Lets the app install on a phone or computer and open quickly. |
 | `materials-request.html` | Old link; forwards to `index.html`. |
 | `Code.gs` | Google Apps Script backend. **Not uploaded to the website**; paste it into Apps Script. |
@@ -22,6 +23,13 @@ and inventory filed by asset. Data is stored in a Google Sheet through a Google 
 ## Updating the inventory list
 Send the new inventory export and rebuild `inventory.json`, then upload it to the same folder.
 Format: `{"groups":[...],"units":[...],"items":[[code, description, groupIndex, unitIndex], ...]}`.
+
+## Screens
+- **New request**: the form. Typing an item code fills the description from the inventory list; big − / + buttons set the quantity.
+- **Requests**: the list, filtered by tapping a status in the pipeline strip (Pending, Ordered, Issued, Done, Overdue), plus the overview and item summary. On phones each request is a compact card.
+- **Item search**: search the 22,000-item inventory list; Add to request sends an item to the form.
+- **Assets**: every requested spare part filed under its asset, with an animated picture per asset.
+- Light and dark themes (button in the top bar); the choice is remembered.
 
 ## How it behaves
 - **Offline-safe**: if there is no signal when a request is submitted, it waits in an outbox on the phone and is
