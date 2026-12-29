@@ -27,11 +27,12 @@
 /* ===== Colour tokens. Concrete grey ground, slate ink, steel blue actions, aqua = water, copper = pipe ===== */
 :root{--bg:#e8edef;--surface:#fff;--text:#12242f;--muted:#52666f;--primary:#1a5a78;--primary-dark:#144a63;--accent:#b5601f;--aqua:#17aebd;
  --border:#cbd7dc;--field:#f4f7f8;--ok:#14764a;--ok-bg:#e0f3e9;--err:#b3261e;--late:#fff3d6;--focus:#e88f00;--top:#12242f;
- --s-pending:#c98a00;--s-ordered:#2f6fdc;--s-issued:#7b4bd6;--s-done:#14764a;
+ --s-pending:#c98a00;--s-ordered:#2f6fdc;--s-issued:#7b4bd6;--s-done:#14764a;--on-s:#fff;
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1a22;--surface:#13262f;--text:#e6f0f4;--muted:#93aab5;--primary:#4cb7d6;--primary-dark:#217c9d;--accent:#e59a5b;--aqua:#35c9d8;--border:#27424f;--field:#0e1f27;--ok:#7be0a8;--ok-bg:#0f3a29;--err:#ff8f86;--late:#33280e;--top:#0a141a;--s-pending:#f2b73a;--s-ordered:#7ea6ff;--s-issued:#b394ff;--s-done:#7be0a8}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1a22;--surface:#13262f;--text:#e6f0f4;--muted:#93aab5;--primary:#4cb7d6;--primary-dark:#217c9d;--accent:#e59a5b;--aqua:#35c9d8;--border:#27424f;--field:#0e1f27;--ok:#7be0a8;--ok-bg:#0f3a29;--err:#ff8f86;--late:#33280e;--top:#0a141a;--s-pending:#f2b73a;--s-ordered:#7ea6ff;--s-issued:#b394ff;--s-done:#7be0a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1a22;--surface:#13262f;--text:#e6f0f4;--muted:#93aab5;--primary:#4cb7d6;--primary-dark:#217c9d;--accent:#e59a5b;--aqua:#35c9d8;--border:#27424f;--field:#0e1f27;--ok:#7be0a8;--ok-bg:#0f3a29;--err:#ff8f86;--late:#33280e;--top:#0a141a;--s-pending:#f2b73a;--s-ordered:#7ea6ff;--s-issued:#b394ff;--s-done:#7be0a8;--on-s:#0b1a22}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1a22;--surface:#13262f;--text:#e6f0f4;--muted:#93aab5;--primary:#4cb7d6;--primary-dark:#217c9d;--accent:#e59a5b;--aqua:#35c9d8;--border:#27424f;--field:#0e1f27;--ok:#7be0a8;--ok-bg:#0f3a29;--err:#ff8f86;--late:#33280e;--top:#0a141a;--s-pending:#f2b73a;--s-ordered:#7ea6ff;--s-issued:#b394ff;--s-done:#7be0a8;--on-s:#0b1a22}
 *,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
 html{height:100%;overflow-x:clip;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:400 1.0625rem/1.45 "Barlow Semi Condensed","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
 .mono,#rows td:nth-child(3),#srchRows td:first-child,#repRows td:first-child,#ov td:nth-child(2),.acard tbody td:first-child{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:500;font-size:.86em}
@@ -57,7 +58,7 @@ body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:400 1.
 .tabs button{display:flex;align-items:center;gap:.5rem;background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;min-height:50px;padding:.4rem 1.1rem;margin-bottom:-1.5px;font-weight:600;font-size:1.05rem}
 .tabs button:hover{color:var(--text)}
 .tabs button[aria-current="page"]{color:var(--text);border-bottom-color:var(--aqua)}
-.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ts{display:none}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ===== Panels and headings ===== */
 .card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1rem}
@@ -122,15 +123,56 @@ a{color:var(--primary)}
 /* ===== Tables ===== */
 .toolbar{display:flex;gap:.8rem;flex-wrap:wrap;margin:.8rem 0}.toolbar .field{flex:1 1 170px}
 .scroll{overflow-x:auto;border:1.5px solid var(--border);border-radius:12px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:900px;font-size:1rem}
-th,td{padding:.55rem .6rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.96rem}
+th,td{padding:.5rem .5rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
 th{background:var(--field);color:var(--muted);font-weight:600;font-size:.9rem;white-space:nowrap}
 tr:last-child td{border-bottom:0}tbody tr:hover td{background:var(--field)}tr.late td{background:var(--late)}
-#rows td:nth-child(1),#rows td:nth-child(3),#rows td:nth-child(8),#srchRows td:first-child,#repRows td:first-child,.acard tbody td:first-child{white-space:nowrap}
+#ov td:nth-child(1),#ov td:nth-child(2),#ov td:nth-child(6),#rows td:nth-child(1),#rows td:nth-child(3),#rows td:nth-child(8),#srchRows td:first-child,#repRows td:first-child,.acard tbody td:first-child{white-space:nowrap}
 td select,td input{min-height:38px;padding:.2rem .5rem;width:auto;max-width:150px}td input.w{max-width:200px}
-select.st{font-weight:700;border-radius:999px;border-color:var(--c);color:var(--c);padding:.2rem 2rem .2rem .8rem;min-width:118px}
+select.st{font-weight:700;border-radius:999px;border-color:var(--c);color:var(--c);padding:.2rem 1.9rem .2rem .7rem;min-width:108px}
 .empty{padding:1.8rem 1rem;text-align:center;color:var(--muted)}.urgent{color:var(--err);font-weight:700}.flag{font-weight:700}
 #repText{display:none;margin-top:.6rem;font-family:"IBM Plex Mono",monospace;font-size:.85rem;min-height:110px}
+
+
+/* ===== Dashboard ===== */
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.dper{width:200px}
+.dk{gap:.3rem 2.2rem;margin:.9rem 0 1.1rem}.dk b{font-size:2rem;line-height:1.1}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.dp{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1rem 1.1rem;min-width:0}.dp h3{margin:0 0 .7rem;font-size:1.1rem}
+.dp .scroll{border:0;border-radius:0}.dp table{min-width:560px}
+.bigpipe{display:flex;gap:2px;height:46px;border-radius:8px;overflow:hidden;background:var(--field)}
+.bigpipe span{background:var(--c);color:var(--on-s);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;min-width:30px}
+.bigpipe .s-pending{color:#12242f}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.7rem;color:var(--muted);font-size:.92rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:.4rem;vertical-align:-1px}
+.legend .bo2{background:var(--s-pending)}.legend .bd2{background:var(--aqua)}
+.bars{display:flex;align-items:stretch;gap:.7rem;height:210px}
+.bar-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.bplot{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.bstack{width:100%;max-width:60px;display:flex;flex-direction:column;border-radius:6px 6px 0 0;overflow:hidden;min-height:3px}
+.bstack .bo{background:var(--s-pending)}.bstack .bd{background:var(--aqua)}
+.bn{font-weight:700;margin-top:.3rem}.bl{font-size:.85rem;color:var(--muted)}
+.hrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.8rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--border)}.hrow:last-child{border-bottom:0}
+.hl{min-width:0}.hl small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center}.hbar .tr{display:block;height:14px;background:var(--field);border-radius:4px}.hbar i{display:block;height:100%;background:var(--aqua);border-radius:4px}.hbar b{font-size:.98rem}
+.arow{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:.5rem 0;min-height:60px;color:var(--text)}.arow:last-child{border-bottom:0}.arow:hover{background:var(--field)}
+.arow .aart svg{width:44px;height:44px}.arow .at{flex:1;min-width:0}.arow .at b{display:block}.arow .at small{display:block;color:var(--muted);font-weight:500}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"c d q" "m m w";gap:.1rem .8rem;padding:.55rem 0;border-bottom:1px solid var(--border)}.lrow:last-child{border-bottom:0}
+.lrow .c{grid-area:c}.lrow .d{grid-area:d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow .q{grid-area:q;font-weight:700;text-align:right}.lrow .m{grid-area:m;font-weight:600}.lrow .w{grid-area:w;color:var(--muted);text-align:right;font-size:.9rem}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--border)}.srow:last-child{border-bottom:0}.srow small{color:var(--muted)}
+
+
+/* ===== Accounts ===== */
+.authwrap{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:6vh 1rem 2rem}
+.authbox{width:100%;max-width:440px}.authbrand{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}.authbrand svg{width:46px;height:46px;flex:none}
+.authbox form{display:grid;gap:.9rem}.authbox .card{margin-bottom:0}
+.linkbtn{background:none;border:0;color:var(--primary);text-decoration:underline;font-weight:600;padding:.3rem 0;min-height:40px;justify-self:start}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;margin-left:.35rem}
+.urow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;padding:.7rem 0;border-bottom:1px solid var(--border)}.urow:last-child{border-bottom:0}
+.urow .ui{flex:1 1 200px;min-width:0}.urow small{display:block;color:var(--muted)}.urow select{width:auto;min-width:130px}
+#uAll td select{min-width:120px}#uAll td:nth-child(4){text-transform:capitalize}
+#meBtn{max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs button[hidden]{display:none}
 
 /* ===== Assets ===== */
 .invhead{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}.invhead h2{margin:0}
@@ -138,7 +180,7 @@ select.st{font-weight:700;border-radius:999px;border-color:var(--c);color:var(--
 .acard summary{cursor:pointer;padding:.7rem .9rem;display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;list-style:none}
 .acard summary::-webkit-details-marker{display:none}.acard summary::after{content:"\25B8";margin-left:auto;color:var(--primary);font-size:1.1rem}.acard[open] summary::after{content:"\25BE"}
 .aname{font-weight:700;font-size:1.15rem}.loc{color:var(--muted)}
-.pill{border:1.5px solid var(--border);border-radius:999px;padding:.05rem .65rem;font-size:.88rem;font-weight:600}.pill.warn{border-color:var(--accent);color:var(--accent)}
+.pill{white-space:nowrap;align-self:center;border:1.5px solid var(--border);border-radius:999px;padding:.05rem .65rem;font-size:.88rem;font-weight:600}.pill.warn{border-color:var(--accent);color:var(--accent)}
 .acard .scroll{border:0;border-top:1.5px solid var(--border);border-radius:0 0 12px 12px}
 .aart{flex:none;display:inline-flex}.aart svg{width:56px;height:56px;border-radius:10px;background:var(--top)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5rem}
@@ -156,7 +198,10 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5r
 @media (max-width:720px){
  body{padding-bottom:88px}
  .banner p{display:none}.who{width:100%;justify-content:space-between}
- .grid,.item-grid{grid-template-columns:1fr}.card{padding:1rem}
+ .grid,.item-grid{grid-template-columns:1fr}.card{padding:1rem}.dgrid{grid-template-columns:1fr}.dper{width:100%}.dk{gap:.3rem 1.4rem}.dk b{font-size:1.6rem}
+ .tl{display:none}.ts{display:inline}.tabs button{font-size:.74rem;padding:.35rem .05rem;min-width:0}
+ .hrow{grid-template-columns:1fr}
+ #dTop .hrow:nth-child(n+6),#dGroups .hrow:nth-child(n+6),#dLatest .lrow:nth-child(n+6),#ov tr:nth-child(n+6){display:none}
  .tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;margin:0;gap:0;padding:0 .3rem env(safe-area-inset-bottom,0px);background:var(--surface);border-top:1.5px solid var(--border);border-bottom:0}
  .tabs button{flex:1;flex-direction:column;gap:.1rem;justify-content:center;min-height:62px;margin:0;border-bottom:0;border-radius:0;padding:.35rem .2rem;font-size:.85rem}
  .tabs button[aria-current="page"]{box-shadow:inset 0 3px 0 var(--aqua)}
@@ -180,21 +225,64 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5r
 </head>
 <body>
 <a class="skip" href="#form">Skip to form</a>
+<!-- Sign in, request access, first-time setup -->
+<div id="auth" class="authwrap" role="dialog" aria-modal="true" aria-labelledby="authT" hidden>
+<div class="authbox">
+<div class="authbrand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 26 12 40a20 20 0 0 0 40 0C52 26 32 4 32 4z" fill="#bfe8fa" stroke="#12242f" stroke-width="2"/><circle cx="32" cy="38" r="9" fill="#b5601f"/><circle cx="32" cy="38" r="4" fill="#bfe8fa"/></svg>
+<div><h2 id="authT" style="margin:0">Materials Request Form</h2><div class="hint" style="margin:0">Team access only</div></div></div>
+<div class="card">
+<div id="aWait"><p style="margin:0">Connecting…</p></div>
+<div id="aErr" hidden><p id="aErrT" style="margin-top:0"></p><button type="button" class="btn" id="aRetry">Try again</button></div>
+<form id="aSign" novalidate hidden><h3 style="margin:0">Sign in</h3>
+<div class="field"><label for="sUser">Username</label><input id="sUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></div>
+<div class="field"><label for="sPass">Password</label><input id="sPass" type="password" autocomplete="current-password" maxlength="100"></div>
+<button type="submit" class="submit">Sign in</button><button type="button" class="linkbtn" id="toReg">New here? Request access</button></form>
+<form id="aReg" novalidate hidden><h3 style="margin:0">Request access</h3><p class="hint" style="margin:0">An administrator must approve you before you can sign in.</p>
+<div class="field"><label for="rName">Full name</label><input id="rName" autocomplete="name" maxlength="60"></div>
+<div class="field"><label for="rUser">Username</label><input id="rUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"><div class="hint">3 to 30 letters, numbers, dot, dash or underscore</div></div>
+<div class="field"><label for="rPass">Password</label><input id="rPass" type="password" autocomplete="new-password" maxlength="100"><div class="hint">At least 8 characters</div></div>
+<div class="field"><label for="rPass2">Repeat password</label><input id="rPass2" type="password" autocomplete="new-password" maxlength="100"></div>
+<div class="field"><label for="rNote">Team or supervisor (optional)</label><input id="rNote" maxlength="80"></div>
+<button type="submit" class="submit">Send access request</button><button type="button" class="linkbtn" id="toSign">Back to sign in</button></form>
+<form id="aSetup" novalidate hidden><h3 style="margin:0">Create the administrator</h3><p class="hint" style="margin:0">First time only. Get the setup code by running makeSetupCode in Apps Script (see the README).</p>
+<div class="field"><label for="bCode">Setup code</label><input id="bCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></div>
+<div class="field"><label for="bName">Full name</label><input id="bName" autocomplete="name" maxlength="60"></div>
+<div class="field"><label for="bUser">Username</label><input id="bUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></div>
+<div class="field"><label for="bPass">Password</label><input id="bPass" type="password" autocomplete="new-password" maxlength="100"><div class="hint">At least 8 characters</div></div>
+<button type="submit" class="submit">Create administrator</button></form>
+<form id="aMust" novalidate hidden><h3 style="margin:0">Choose a new password</h3><p class="hint" style="margin:0">Your password was reset. Set your own to continue.</p>
+<div class="field"><label for="mOld">Temporary password</label><input id="mOld" type="password" autocomplete="current-password" maxlength="100"></div>
+<div class="field"><label for="mNew">New password</label><input id="mNew" type="password" autocomplete="new-password" maxlength="100"></div>
+<div class="field"><label for="mNew2">Repeat new password</label><input id="mNew2" type="password" autocomplete="new-password" maxlength="100"></div>
+<button type="submit" class="submit">Save new password</button></form>
+<div id="aDone" hidden><h3 style="margin-top:0">Request sent</h3><p>An administrator will review it. You can sign in as soon as you are approved.</p><button type="button" class="btn" id="doneBack">Back to sign in</button></div>
+<div id="aMsg" class="error" role="alert" style="margin-top:.8rem"></div>
+</div></div></div>
+
 <main class="container">
 <header class="banner">
   <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 4C32 4 12 26 12 40a20 20 0 0 0 40 0C52 26 32 4 32 4z" fill="#bfe8fa" stroke="#fff" stroke-width="2"/><circle cx="32" cy="38" r="9" fill="#b8692f"/><circle cx="32" cy="38" r="4" fill="#bfe8fa"/></svg>
   <div><h1>Materials Request Form</h1><p>Hydraulics &amp; Plumbing · Technicians and Foremen</p></div>
   <div class="who"><span id="mode"></span>
 <button type="button" class="sm" id="themeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<button type="button" class="sm" id="meBtn" hidden></button>
 <button type="button" class="sm" id="instBtn">Add to home screen</button></div>
 </header>
 <div class="pipe" aria-hidden="true"></div>
 <nav class="tabs" aria-label="Sections">
-<button type="button" id="tNew" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>New request</span></button>
+<button type="button" id="tNew" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span class="tl">New request</span><span class="ts">New</span></button>
 <button type="button" id="tReq"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h4.5"/></svg><span>Requests</span></button>
-<button type="button" id="tSrch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Item search</span></button>
+<button type="button" id="tDash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Dashboard</span></button>
+<button type="button" id="tSrch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="tl">Item search</span><span class="ts">Search</span></button>
 <button type="button" id="tInv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span>Assets</span></button>
+<button type="button" id="tUsers" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3.5 2.4 3.5 5"/></svg><span>Users</span><span class="badge" id="pendBadge" hidden></span></button>
 </nav>
+<div id="acct" class="gate" hidden role="group" aria-labelledby="acctT"><strong id="acctT">Your account</strong><p class="hint" id="acctWho" style="margin:.2rem 0 .6rem"></p>
+<form id="pwForm" class="grid" novalidate><div class="field"><label for="pOld">Current password</label><input id="pOld" type="password" autocomplete="current-password" maxlength="100"></div>
+<div class="field"><label for="pNew">New password</label><input id="pNew" type="password" autocomplete="new-password" maxlength="100"></div>
+<div class="field"><label for="pNew2">Repeat new password</label><input id="pNew2" type="password" autocomplete="new-password" maxlength="100"></div>
+<div class="field" style="justify-content:flex-end"><button type="submit" class="btn">Change password</button></div></form>
+<div class="bar"><button type="button" class="alt btn" id="outBtn">Sign out</button><button type="button" class="alt btn" id="acctClose">Close</button></div><div id="acctMsg" class="hint" role="status" aria-live="polite"></div></div>
 <div id="tabNew">
 
 <section class="card">
@@ -269,15 +357,36 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5r
 <textarea id="repText" readonly aria-label="Text to copy manually"></textarea>
 <p class="hint">Follows the Month and Status filters. “Reorder” shows when stock is at or below the level, or below the open quantity. Foremen enter stock and levels.</p>
 </section>
-<!-- Overview: totals, oldest open items, requests per person -->
-<section class="blk" id="mon" aria-labelledby="mt">
-<h2 id="mt">Overview</h2>
-<div class="kvs" id="mstats"></div>
-<h3>Oldest open items</h3>
-<div class="scroll" role="region" aria-label="Oldest open items" tabindex="0"><div id="ovE" class="empty">No open items.</div><table id="ovT" hidden style="min-width:640px"><thead><tr><th scope="col">WO</th><th scope="col">Item code</th><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">By</th><th scope="col">Age</th><th scope="col">Status</th></tr></thead><tbody id="ov"></tbody></table></div>
-<h3>By requester</h3>
-<div class="scroll" role="region" aria-label="Requests by person" tabindex="0"><table id="ppT" hidden style="min-width:420px"><thead><tr><th scope="col">Requested by</th><th scope="col">Items</th><th scope="col">Open</th><th scope="col">Done</th></tr></thead><tbody id="pp"></tbody></table></div>
-</section>
+
+</div>
+<!-- Users: approvals and access (administrators only) -->
+<div id="tabUsers" hidden>
+<h2 style="margin:0 0 .3rem">Users</h2>
+<p class="hint" style="margin:0 0 1rem">People who ask for access wait here. Nobody sees any data until you approve them.</p>
+<section class="dp" aria-labelledby="uh1" style="margin-bottom:1rem"><h3 id="uh1">Waiting for approval</h3><div id="uPend"></div></section>
+<section class="dp" aria-labelledby="uh2"><h3 id="uh2">Members</h3>
+<div class="scroll" role="region" aria-label="Members" tabindex="0"><table id="uAllT" style="min-width:640px"><thead><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="uAll"></tbody></table></div></section>
+<div id="uMsg" class="hint" role="status" aria-live="polite" style="margin-top:.8rem"></div>
+<p class="hint">Technician: sends requests and sees only their own. Foreman: sees and manages everything. Administrator: everything, plus this page.</p>
+</div>
+<!-- Dashboard: everything at a glance -->
+<div id="tabDash" hidden>
+<div class="dhead"><h2 style="margin:0">Dashboard</h2>
+<div class="field dper"><label for="dPeriod" class="sr-only">Period</label><select id="dPeriod"><option value="all">All time</option><option value="month">This month</option><option value="90">Last 90 days</option><option value="year">This year</option></select></div></div>
+<div class="kvs dk" id="dKpi" aria-live="polite"></div>
+<div class="dgrid">
+<section class="dp wide" aria-labelledby="dh1"><h3 id="dh1">Where requests stand</h3><div id="dPipe"></div></section>
+<section class="dp" aria-labelledby="dh2"><h3 id="dh2">Requests by month</h3><div id="dMonths"></div></section>
+<section class="dp" aria-labelledby="dh3"><h3 id="dh3">Most requested items</h3><div id="dTop"></div></section>
+<section class="dp" aria-labelledby="dh4"><h3 id="dh4">Assets needing attention</h3><div id="dAssets"></div></section>
+<section class="dp" aria-labelledby="dh5"><h3 id="dh5">By commodity group</h3><div id="dGroups"></div></section>
+<section class="dp wide" aria-labelledby="dh6"><h3 id="dh6">Oldest open items</h3>
+<div class="scroll" role="region" aria-label="Oldest open items" tabindex="0"><div id="ovE" class="empty">No open items.</div><table id="ovT" hidden><thead><tr><th scope="col">WO</th><th scope="col">Item code</th><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">By</th><th scope="col">Age</th><th scope="col">Status</th></tr></thead><tbody id="ov"></tbody></table></div></section>
+<section class="dp" aria-labelledby="dh7"><h3 id="dh7">Requests by person</h3>
+<div class="scroll" role="region" aria-label="Requests by person" tabindex="0"><table id="ppT" hidden style="min-width:0"><thead><tr><th scope="col">Requested by</th><th scope="col">Items</th><th scope="col">Open</th><th scope="col">Done</th></tr></thead><tbody id="pp"></tbody></table></div></section>
+<section class="dp" aria-labelledby="dh8"><h3 id="dh8">Stock to reorder</h3><div id="dStock"></div></section>
+<section class="dp wide" aria-labelledby="dh9"><h3 id="dh9">Latest requests</h3><div id="dLatest"></div></section>
+</div>
 </div>
 <!-- Inventory by asset: every requested spare part filed under its asset -->
 <div id="tabInv" hidden>
@@ -340,27 +449,35 @@ function kv(n,l,w){return'<span'+(w?' class="warn"':'')+'><b>'+n+'</b>'+l+'</spa
 var API=(window.MR_CONFIG&&window.MR_CONFIG.apiUrl)||ls('mr_api')||'';
 var BADAPI='';
 if(API&&!/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[^\/]+\/exec$/.test(API)){BADAPI=API;API='';ls('mr_api','')}
-var inflight=0,flushing=false,lastHash='',OUT=[],loaded=!API;
+var inflight=0,flushing=false,lastHash='',OUT=[],loaded=!API,TOKEN=ls('mr_tok')||'',ME=null;
 try{OUT=JSON.parse(ls('mr_outbox')||'[]');if(!Array.isArray(OUT))OUT=[]}catch(e){OUT=[]}
 function saveOut(){ls('mr_outbox',JSON.stringify(OUT))}
 /* One POST to the Web App, abandoned after 25 seconds */
 function call(body){
+ body=Object.assign({token:TOKEN},body);
  var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},25000);
  return fetch(API,{method:'POST',body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
   .then(function(r){return r.json()})
-  .then(function(j){clearTimeout(t);if(j&&j.error)throw new Error(j.error);return j},function(e){clearTimeout(t);throw e})}
+  .then(function(j){clearTimeout(t);
+   if(j&&j.error){
+    if(j.error==='AUTH'&&TOKEN){TOKEN='';ME=null;ls('mr_tok','');authShow('aSign','Your session ended. Please sign in again.')}
+    else if(j.error==='MUST_CHANGE')authShow('aMust','Choose a new password to continue.');
+    throw new Error(j.error)}
+   return j},function(e){clearTimeout(t);throw e})}
 function netErr(e){var m=(e&&e.message)||'';return !e||e.name==='AbortError'||e.name==='SyntaxError'||/Failed to fetch|NetworkError|Load failed/i.test(m)}
 function why(e){var m=(e&&e.message)||'';
+ if(m==='AUTH')return 'Please sign in again.';
+ if(m==='FORBIDDEN')return 'You do not have permission to do that.';
  if(e&&e.name==='AbortError')return 'The Web App took too long to answer. Check your signal and try again.';
  if(e&&e.name==='SyntaxError')return 'The Web App sent back a web page instead of data. In Apps Script set \u201cWho has access\u201d to Anyone and deploy a new version.';
  if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'Cannot reach the Web App. Check the URL, your internet, and that access is set to Anyone.';
- return 'The Web App reported: '+m}
+ return m||'Something went wrong. Try again.'}
 function fail(e){note(why(e))}
 /* Writes never get lost: if the network is down they wait in the outbox and are retried in order */
-function send(body){return call(body).catch(function(e){if(netErr(e)){OUT.push(body);saveOut();render();return}throw e})}
-function flush(){if(!API||!OUT.length||flushing)return;flushing=true;
+function send(body){var u=ME?ME.user:'';return call(body).catch(function(e){if(netErr(e)||(e&&e.message)==='AUTH'){OUT.push(body);ls('mr_outbox_user',u);saveOut();render();return}throw e})}
+function flush(){if(!API||!OUT.length||flushing||!ME)return;flushing=true;
  call(OUT[0]).then(function(){OUT.shift();saveOut();flushing=false;render();if(OUT.length)flush();else refresh()},
-  function(e){flushing=false;if(!netErr(e)){OUT.shift();saveOut();fail(e);render()}})}
+  function(e){flushing=false;if(!netErr(e)&&(e&&e.message)!=='AUTH'){OUT.shift();saveOut();fail(e);render()}})}
 function write(body,ok){inflight++;
  return send(body).then(function(){if(ok)ok()}).catch(fail).then(function(){inflight--;if(!inflight)setTimeout(refresh,400)})}
 function Col(name){
@@ -381,28 +498,72 @@ function Col(name){
 var R=Col('requests'),K=Col('stock');
 function key(code){return String(code).toLowerCase().replace(/[^a-z0-9_-]/g,'_').slice(0,100)||'x'}
 
-var role='fore',fore=function(){return true},sup=function(){return false};
+function roleOf(){return !API?'admin':(ME?ME.role:'')}
+var fore=function(){var r=roleOf();return r==='foreman'||r==='admin'},sup=function(){return false};
 var editId=null,armId=null,cur=[],rowLimit=200;
-function apply(){$('gsBar').hidden=false;$('conn').hidden=!!API}
-/* ----- supervisor monitor ----- */
-function mon(all){
- var open=all.filter(function(r){return r.status==='pending'||r.status==='ordered'});
- var urg=open.filter(function(r){return r.prio==='urgent'}).length,lt2=open.filter(function(r){return late(r)}).length;
- $('mstats').innerHTML=kv(all.length,'items')+kv(open.length,'open')+kv(urg,'urgent open',urg)+kv(lt2,'overdue',lt2);
- var old=open.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}).slice(0,10);
- $('ov').innerHTML=old.map(function(r){var d=Math.floor((Date.now()-new Date(r.date).getTime())/864e5);
-  return'<tr class="'+(late(r)?'late':'')+'"><td>'+esc(r.wo)+'</td><td>'+esc(r.code)+'</td><td>'+esc(r.desc)+'</td><td>'+esc(r.qty)+'</td><td>'+esc(r.by)+'</td><td>'+d+' d</td><td>'+(r.prio==='urgent'?'':'')+esc(ST[r.status])+'</td></tr>'}).join('');
- $('ovT').hidden=!old.length;$('ovE').hidden=!!old.length;
- var m={};all.forEach(function(r){var k=r.by||'—';m[k]=m[k]||{n:0,o:0,d:0};m[k].n++;if(r.status==='pending'||r.status==='ordered')m[k].o++;if(r.status==='done')m[k].d++});
- var ks=Object.keys(m).sort();
- $('pp').innerHTML=ks.map(function(k){return'<tr><td>'+esc(k)+'</td><td>'+m[k].n+'</td><td>'+m[k].o+'</td><td>'+m[k].d+'</td></tr>'}).join('');
- $('ppT').hidden=!ks.length}
+function apply(){$('gsBar').hidden=!fore();$('conn').hidden=!!API}
+/* ----- Dashboard ----- */
+function monthShort(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-GB',{month:'short'})}
+function dFrom(){var v=$('dPeriod').value,d=new Date();
+ if(v==='month')return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-01';
+ if(v==='year')return d.getFullYear()+'-01-01';
+ if(v==='90'){d.setDate(d.getDate()-90);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+ return ''}
+function dEmpty(t){return'<div class="empty" style="padding:1rem 0">'+t+'</div>'}
+function dBar(label,sub,n,max,mono){return'<div class="hrow"><div class="hl"><span class="'+(mono?'mono':'')+'">'+esc(label)+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div><div class="hbar"><span class="tr"><i style="width:'+Math.max(3,Math.round(100*n/max))+'%"></i></span><b>'+n+'</b></div></div>'}
+function renderDash(all){
+ var from=dFrom(),rs=all.filter(function(r){return!from||r.date>=from});
+ var open=rs.filter(isOpen),urg=open.filter(function(r){return r.prio==='urgent'}).length,lt=open.filter(function(r){return late(r)}).length;
+ var wos={},qty=0;rs.forEach(function(r){wos[r.wo]=1;qty+=r.qty});
+ $('dKpi').innerHTML=kv(rs.length,'items requested')+kv(Object.keys(wos).length,'work orders')+kv(qty,'total qty')+kv(open.length,'open')+kv(urg,'urgent open',urg)+kv(lt,'overdue',lt)+kv(rs.length?Math.round(100*(rs.length-open.length)/rs.length)+'%':'0%','issued or done');
+ /* status pipe, widths in proportion */
+ var c={};ORDER.forEach(function(s){c[s]=0});rs.forEach(function(r){if(c[r.status]!=null)c[r.status]++});
+ $('dPipe').innerHTML=rs.length?'<div class="bigpipe" role="img" aria-label="'+ORDER.map(function(s){return c[s]+' '+ST[s]}).join(', ')+'">'+ORDER.map(function(s){return c[s]?'<span class="s-'+s+'" style="flex:'+c[s]+'">'+c[s]+'</span>':''}).join('')+'</div><div class="legend">'+ORDER.map(function(s){return'<span class="s-'+s+'"><i></i>'+ST[s]+' '+c[s]+' ('+Math.round(100*c[s]/rs.length)+'%)</span>'}).join('')+'</div>':dEmpty('No requests in this period.');
+ /* last six months (always all data) */
+ var m={},keys=[],d=new Date(),i;all.forEach(function(r){var o=m[r.month]||(m[r.month]={o:0,d:0});o[isOpen(r)?'o':'d']++});
+ for(i=5;i>=0;i--){var x=new Date(d.getFullYear(),d.getMonth()-i,1);keys.push(x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2))}
+ var mx=1;keys.forEach(function(k){var a=m[k];if(a)mx=Math.max(mx,a.o+a.d)});
+ $('dMonths').innerHTML=all.length?'<div class="bars" role="img" aria-label="Items requested per month: '+keys.map(function(k){var a=m[k]||{o:0,d:0};return monthShort(k)+' '+(a.o+a.d)}).join(', ')+'">'+keys.map(function(k){var a=m[k]||{o:0,d:0},t=a.o+a.d;
+  return'<div class="bar-col"><div class="bplot"><div class="bstack" style="height:'+Math.round(100*t/mx)+'%"><i class="bo" style="flex:'+a.o+'"></i><i class="bd" style="flex:'+a.d+'"></i></div></div><span class="bn">'+t+'</span><span class="bl">'+monthShort(k)+'</span></div>'}).join('')+'</div><div class="legend"><span><i class="bo2"></i>Open</span><span><i class="bd2"></i>Issued or done</span></div>':dEmpty('No requests yet.');
+ /* most requested items */
+ var it={};rs.forEach(function(r){var k=key(r.code),o=it[k]||(it[k]={code:r.code,desc:r.desc,qty:0});o.qty+=r.qty});
+ var top=Object.keys(it).map(function(k){return it[k]}).sort(function(a,b){return b.qty-a.qty}).slice(0,8);
+ $('dTop').innerHTML=top.length?top.map(function(o){return dBar(o.code,o.desc,o.qty,top[0].qty,true)}).join(''):dEmpty('No requests in this period.');
+ /* assets with the most open parts */
+ var A={};open.forEach(function(r){var a=(r.asset||'').trim()||NOASSET,l=(r.loc||'').trim(),k=(a+'|'+l).toLowerCase(),o=A[k]||(A[k]={k:k,name:a,loc:l,open:0,oldest:r.date});o.open+=r.qty;if(r.date<o.oldest)o.oldest=r.date});
+ var al=Object.keys(A).map(function(k){return A[k]}).sort(function(x,y){return y.open-x.open||(x.oldest<y.oldest?-1:1)}).slice(0,6);
+ $('dAssets').innerHTML=al.length?al.map(function(a){return'<button type="button" class="arow" data-k="'+esc(a.k)+'"><span class="aart">'+artFor(a.name)+'</span><span class="at"><b>'+esc(a.name)+'</b><small>'+esc(a.loc||'No location')+' \u00b7 oldest open '+esc(a.oldest)+'</small></span><span class="pill warn">'+a.open+' open</span></button>'}).join(''):dEmpty('Nothing open. All parts are issued or done.');
+ /* by commodity group, from the inventory list */
+ if(!MASTER.ready){$('dGroups').innerHTML=dEmpty('The inventory list has not loaded.')}
+ else{var G={};rs.forEach(function(r){var j=MASTER.map[normCode(r.code)],g=j===undefined?'Not in inventory list':MASTER.grp[j];G[g]=(G[g]||0)+r.qty});
+  var gl=Object.keys(G).sort(function(a,b){return G[b]-G[a]}).slice(0,8);
+  $('dGroups').innerHTML=gl.length?gl.map(function(g){return dBar(g,'',G[g],G[gl[0]])}).join(''):dEmpty('No requests in this period.')}
+ /* oldest open items */
+ var old=open.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}).slice(0,8);
+ $('ov').innerHTML=old.map(function(r){var dd=Math.floor((Date.now()-new Date(r.date).getTime())/864e5);
+  return'<tr class="'+(late(r)?'late ':'')+'s-'+r.status+'"><td>'+esc(r.wo)+'</td><td>'+esc(r.code)+'</td><td>'+esc(r.desc)+'</td><td>'+esc(r.qty)+'</td><td>'+esc(r.by)+'</td><td>'+dd+' d</td><td>'+(r.prio==='urgent'?'<span class="urgent">Urgent</span> ':'')+esc(ST[r.status])+'</td></tr>'}).join('');
+ $('ovT').hidden=!old.length;$('ovE').hidden=!!old.length;stackLabels($('ovT'));
+ /* requests per person */
+ var P={};rs.forEach(function(r){var k=r.by||'\u2014';P[k]=P[k]||{n:0,o:0,d:0};P[k].n++;if(isOpen(r))P[k].o++;if(r.status==='done')P[k].d++});
+ var ks=Object.keys(P).sort(function(a,b){return P[b].n-P[a].n});
+ $('pp').innerHTML=ks.map(function(k){return'<tr><td>'+esc(k)+'</td><td>'+P[k].n+'</td><td>'+P[k].o+'</td><td>'+P[k].d+'</td></tr>'}).join('');
+ $('ppT').hidden=!ks.length;stackLabels($('ppT'));
+ /* stock to reorder: stock entered in the Requests tab item summary */
+ var oq={};all.filter(isOpen).forEach(function(r){var k=key(r.code);oq[k]=(oq[k]||0)+r.qty});
+ var sl=K.list(),low=sl.filter(function(s){var oh=(s.onhand===''||s.onhand==null)?null:+s.onhand,lv=(s.level===''||s.level==null)?0:+s.level;return oh!==null&&(oh<=lv||oh<(oq[s.id]||0))});
+ $('dStock').innerHTML=!sl.length?dEmpty('Enter stock on hand and reorder levels in the Requests tab (item summary) to see reorder alerts here.'):low.length?low.slice(0,8).map(function(s){return'<div class="srow"><span><span class="mono">'+esc(s.code)+'</span><br><small>stock '+esc(s.onhand)+' \u00b7 level '+esc(s.level===''?'\u2014':s.level)+' \u00b7 open '+(oq[s.id]||0)+'</small></span><span class="pill warn">Reorder</span></div>'}).join(''):dEmpty('Nothing to reorder. Stock covers all open requests.');
+ /* latest requests */
+ var lt8=rs.slice().sort(function(a,b){return b.ts-a.ts}).slice(0,8);
+ $('dLatest').innerHTML=lt8.length?lt8.map(function(r){return'<div class="lrow"><span class="c mono">'+esc(r.code)+'</span><span class="d">'+esc(r.desc)+'</span><span class="q">\u00d7'+r.qty+'</span><span class="m">'+flow(r.status)+esc(ST[r.status])+'</span><span class="w">'+esc(r.wo)+' \u00b7 '+esc(r.by)+' \u00b7 '+esc(r.date)+'</span></div>'}).join(''):dEmpty('No requests yet.')}
+$('dPeriod').addEventListener('change',function(){renderDash(R.list())});
+$('dAssets').addEventListener('click',function(e){var b=e.target.closest('.arow');if(!b)return;
+ $('invGroup').value='both';showTab('inv');$('invAsset').value=b.getAttribute('data-k');renderInv(R.list())});
 
 /* ----- helpers ----- */
 function fmtMonth(v){var p=String(v).split('-');return p.length<2?v:new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}
 function late(r){return(r.status==='pending'||r.status==='ordered')&&(Date.now()-new Date(r.date).getTime())/864e5>7}
 function today(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
-function setDefaults(){$('date').value=today();$('by').value=ls('mr_by')||''}
+function setDefaults(){$('date').value=today();$('by').value=ME?ME.name:(ls('mr_by')||'')}
 
 /* ----- repeating item rows ----- */
 var box=$('items'),n=0,justSubmitted=false;
@@ -488,7 +649,7 @@ function render(){
  $('repRows').innerHTML=sm.map(function(a){return'<tr><td>'+esc(a.code)+'</td><td>'+esc(a.desc)+'</td><td>'+a.tot+'</td><td>'+a.open+'</td><td>'+a.out+'</td><td>'+
   (f?'<input type="number" min="0" data-k="'+a.k+'" data-f="onhand" data-c="'+esc(a.code)+'" value="'+(a.oh==null?'':a.oh)+'" aria-label="Stock on hand for '+esc(a.code)+'" style="max-width:90px">':(a.oh==null?'—':a.oh))+'</td><td>'+
   (f?'<input type="number" min="0" data-k="'+a.k+'" data-f="level" data-c="'+esc(a.code)+'" value="'+(a.lv==null?'':a.lv)+'" aria-label="Reorder level for '+esc(a.code)+'" style="max-width:90px">':(a.lv==null?'—':a.lv))+'</td><td class="flag">'+a.flag+'</td></tr>'}).join('');
- $('repTable').hidden=!sm.length;$('repEmpty').hidden=!!sm.length;mon(all);fillLists(all);if(!$('tabInv').hidden)renderInv(all);['table','repTable','ovT','ppT'].forEach(function(id){stackLabels($(id))});
+ $('repTable').hidden=!sm.length;$('repEmpty').hidden=!!sm.length;if(!$('tabDash').hidden)renderDash(all);fillLists(all);if(!$('tabInv').hidden)renderInv(all);['table','repTable'].forEach(function(id){stackLabels($(id))});
 }
 R.cb=render;K.cb=render;
 function rerender(){rowLimit=200;render()}
@@ -540,9 +701,9 @@ function restore(){var d;try{d=JSON.parse(ls('mr_draft')||'null')}catch(e){d=nul
 
 /* ----- Google Sheet connection ----- */
 function gmsg(t){$('gsMsg').textContent=t}
-function refresh(){if(!API)return Promise.resolve();
+function refresh(){if(!API||!ME)return Promise.resolve();
  flush();if(OUT.length||inflight)return Promise.resolve();   // never replace unsent changes with older server data
- return call({action:'list',h:lastHash}).then(function(j){loaded=true;if(j.same){render();return}lastHash=j.h||'';R.load(j.requests||[]);K.load(j.stock||[]);render();gmsg('')})
+ return call({action:'list',h:lastHash}).then(function(j){loaded=true;if(j.same){render();return}lastHash=j.h||'';if(j.me){ME=j.me;applyAuthUI()}if(j.pending!=null)setBadge(j.pending);R.load(j.requests||[]);K.load(j.stock||[]);render();gmsg('')})
   .catch(function(e){loaded=true;gmsg(why(e));render()})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 window.addEventListener('online',function(){refresh()});
@@ -631,12 +792,12 @@ $('invXl').addEventListener('click',function(){if(!invData.length){imsg('Nothing
  var blob=new Blob([data],{type:fn.slice(-4)==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv'});
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();imsg('Saved '+fn)});
 /* Tabs */
-function showTab(t){var m={nw:['tabNew','tNew'],req:['tabReq','tReq'],inv:['tabInv','tInv'],srch:['tabSrch','tSrch']};
+function showTab(t){var m={nw:['tabNew','tNew'],req:['tabReq','tReq'],dash:['tabDash','tDash'],inv:['tabInv','tInv'],srch:['tabSrch','tSrch'],users:['tabUsers','tUsers']};if(!can(t))t='nw';
  Object.keys(m).forEach(function(k){var on=k===t;$(m[k][0]).hidden=!on;if(on)$(m[k][1]).setAttribute('aria-current','page');else $(m[k][1]).removeAttribute('aria-current')});
- if(t==='inv')renderInv(R.list());
+ if(t==='inv')renderInv(R.list());if(t==='dash')renderDash(R.list());if(t==='users')loadUsers();
  try{sessionStorage.setItem('mr_tab',t)}catch(e){}}
 $('tSrch').addEventListener('click',function(){showTab('srch')});
-$('tNew').addEventListener('click',function(){showTab('nw')});
+$('tNew').addEventListener('click',function(){showTab('nw')});$('tDash').addEventListener('click',function(){showTab('dash')});$('tUsers').addEventListener('click',function(){showTab('users')});
 $('tReq').addEventListener('click',function(){showTab('req')});$('tInv').addEventListener('click',function(){showTab('inv')});
 
 /* ----- Inventory master list: item code -> description (like a VLOOKUP), plus the search tab ----- */
@@ -710,13 +871,87 @@ $('themeBtn').addEventListener('click',function(){var r=document.documentElement
  var dark=cur?cur==='dark':window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
  r.setAttribute('data-theme',dark?'light':'dark');ls('mr_theme',dark?'light':'dark')});
 
+/* ----- Accounts: sign in, roles, approvals ----- */
+var PANELS=['aWait','aErr','aSign','aReg','aSetup','aMust','aDone'];
+function authShow(p,msg){$('auth').hidden=false;PANELS.forEach(function(x){$(x).hidden=x!==p});$('aMsg').textContent=msg||'';
+ var f=$(p).querySelector('input');if(f)setTimeout(function(){f.focus()},60)}
+function busy(on){document.querySelectorAll('#auth button').forEach(function(b){b.disabled=on})}
+function can(t){var r=roleOf();return t==='nw'||t==='req'||t==='srch'||((t==='dash'||t==='inv')&&(r==='foreman'||r==='admin'))||(t==='users'&&r==='admin')}
+function setBadge(n){var b=$('pendBadge');b.hidden=!n;b.textContent=n}
+/* Tabs, name box and buttons follow the signed-in role */
+function applyAuthUI(){
+ $('tDash').hidden=!can('dash');$('tInv').hidden=!can('inv');$('tUsers').hidden=!can('users');
+ $('meBtn').hidden=!ME;if(ME){$('meBtn').textContent=ME.name+' \u00b7 '+ME.role;$('by').value=ME.name;$('by').readOnly=true}else $('by').readOnly=false;
+ $('gsBar').hidden=!fore();
+ var cur=document.querySelector('.tabs [aria-current]');if(cur&&cur.hidden)showTab('nw')}
+function enter(){$('auth').hidden=true;applyAuthUI();
+ if(API&&OUT.length&&ME&&ls('mr_outbox_user')&&ls('mr_outbox_user')!==ME.user){OUT=[];saveOut()}   // never send another person's unsent requests
+ if(API){render();refresh();flush()}
+ try{var tb=sessionStorage.getItem('mr_tab');if(tb&&tb!=='nw')showTab(tb)}catch(e){}}
+function startAuth(){authShow('aWait');
+ call({action:'status'}).then(function(s){
+  if(s.needsSetup){authShow('aSetup');return}
+  if(!TOKEN){authShow('aSign');return}
+  return call({action:'me'}).then(function(j){ME=j.me;if(ME.must){authShow('aMust');return}enter()})
+ }).catch(function(e){if((e&&e.message)==='AUTH')return;$('aErrT').textContent=why(e);authShow('aErr')})}
+function done(j){TOKEN=j.token;ls('mr_tok',TOKEN);ME=j.me}
+function bad(err){busy(false);$('aMsg').textContent=err.message==='PENDING'?'Your request is waiting for approval. You can sign in once an administrator approves it.':err.message==='INACTIVE'?'Your access is not active. Ask the administrator.':why(err)}
+function val(id){return $(id).value.trim()}
+$('aRetry').addEventListener('click',startAuth);
+$('toReg').addEventListener('click',function(){authShow('aReg')});$('toSign').addEventListener('click',function(){authShow('aSign')});$('doneBack').addEventListener('click',function(){authShow('aSign')});
+$('aSign').addEventListener('submit',function(e){e.preventDefault();var u=val('sUser'),p=$('sPass').value;
+ if(!u||!p){$('aMsg').textContent='Enter your username and password.';return}
+ busy(true);call({action:'login',user:u,pass:p}).then(function(j){busy(false);done(j);$('sPass').value='';if(ME.must){authShow('aMust');return}enter()},bad)});
+$('aReg').addEventListener('submit',function(e){e.preventDefault();
+ if(val('rName').length<2){$('aMsg').textContent='Enter your full name.';return}
+ if($('rPass').value!==$('rPass2').value){$('aMsg').textContent='The two passwords do not match.';return}
+ busy(true);call({action:'register',name:val('rName'),user:val('rUser'),pass:$('rPass').value,note:val('rNote')}).then(function(){busy(false);$('rPass').value=$('rPass2').value='';authShow('aDone')},bad)});
+$('aSetup').addEventListener('submit',function(e){e.preventDefault();busy(true);
+ call({action:'bootstrap',code:val('bCode'),name:val('bName'),user:val('bUser'),pass:$('bPass').value}).then(function(j){busy(false);done(j);$('bPass').value='';enter()},bad)});
+$('aMust').addEventListener('submit',function(e){e.preventDefault();
+ if($('mNew').value!==$('mNew2').value){$('aMsg').textContent='The two new passwords do not match.';return}
+ busy(true);call({action:'passwd',old:$('mOld').value,pass:$('mNew').value}).then(function(j){busy(false);done(j);$('mOld').value=$('mNew').value=$('mNew2').value='';enter()},bad)});
+/* Account panel */
+$('meBtn').addEventListener('click',function(){var a=$('acct');a.hidden=!a.hidden;if(!a.hidden){$('acctWho').textContent='Signed in as '+ME.name+' ('+ME.user+'), '+ME.role+'.';$('acctMsg').textContent='';$('pOld').focus()}});
+$('acctClose').addEventListener('click',function(){$('acct').hidden=true});
+$('pwForm').addEventListener('submit',function(e){e.preventDefault();var m=$('acctMsg');
+ if($('pNew').value!==$('pNew2').value){m.textContent='The two new passwords do not match.';return}
+ call({action:'passwd',old:$('pOld').value,pass:$('pNew').value}).then(function(j){done(j);$('pOld').value=$('pNew').value=$('pNew2').value='';m.textContent='Password changed.'},function(err){m.textContent=why(err)})});
+var outArm=false;
+$('outBtn').addEventListener('click',function(){
+ if(OUT.length&&!outArm){outArm=true;$('acctMsg').textContent=OUT.length+' request'+(OUT.length===1?' has':'s have')+' not been sent yet and would be lost. Press Sign out again to continue.';return}
+ outArm=false;TOKEN='';ME=null;ls('mr_tok','');ls('mr_draft','');lastHash='';R.load([]);K.load([]);$('acct').hidden=true;setBadge(0);applyAuthUI();showTab('nw');authShow('aSign')});
+/* Users page (administrators) */
+function roleSel(cur,u,name){return'<select class="rs" data-u="'+esc(u)+'" aria-label="Role for '+esc(name)+'">'+['technician','foreman','admin'].map(function(r){return'<option value="'+r+'"'+(r===cur?' selected':'')+'>'+r.charAt(0).toUpperCase()+r.slice(1)+'</option>'}).join('')+'</select>'}
+function loadUsers(){if(!ME||ME.role!=='admin')return;call({action:'users'}).then(function(j){renderUsers(j.users)}).catch(function(e){$('uMsg').textContent=why(e)})}
+function renderUsers(us){var pend=us.filter(function(u){return u.status==='pending'}),rest=us.filter(function(u){return u.status!=='pending'});setBadge(pend.length);
+ $('uPend').innerHTML=pend.length?pend.map(function(u){return'<div class="urow"><div class="ui"><b>'+esc(u.name)+'</b><small>'+esc(u.user)+(u.note?' \u00b7 '+esc(u.note):'')+' \u00b7 asked '+esc(String(u.created).slice(0,10))+'</small></div>'+roleSel('technician',u.user,u.name)+'<button type="button" class="btn" data-a="approve" data-u="'+esc(u.user)+'">Approve</button><button type="button" class="alt btn" data-a="reject" data-u="'+esc(u.user)+'">Reject</button></div>'}).join(''):'<div class="empty" style="padding:1rem 0">Nobody is waiting for approval.</div>';
+ $('uAll').innerHTML=rest.map(function(u){var self=ME&&u.user===ME.user,q='" data-u="'+esc(u.user)+'">';
+  var act=self?'You':(u.status==='approved'?'<button type="button" class="sm" data-a="disable'+q+'Disable</button> ':'<button type="button" class="sm" data-a="enable'+q+'Enable</button> ')+'<button type="button" class="sm" data-a="reset'+q+'Reset password</button> <button type="button" class="sm" data-a="remove'+q+'Remove</button>';
+  return'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.user)+'</td><td>'+(self?esc(u.role):roleSel(u.role,u.user,u.name))+'</td><td>'+esc(u.status)+'</td><td>'+act+'</td></tr>'}).join('');
+ stackLabels($('uAllT'))}
+$('tabUsers').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var a=b.getAttribute('data-a'),u=b.getAttribute('data-u'),m=$('uMsg'),body;
+ if(a==='approve')body={action:'approve',user:u,role:b.closest('.urow').querySelector('select.rs').value};
+ else if(a==='reject')body={action:'reject',user:u};
+ else if(a==='disable')body={action:'setstatus',user:u,status:'disabled'};
+ else if(a==='enable')body={action:'setstatus',user:u,status:'approved'};
+ else if(a==='reset')body={action:'reset',user:u};
+ else if(a==='remove'){if(b.getAttribute('data-arm')!=='1'){b.setAttribute('data-arm','1');b.textContent='Sure?';b.classList.add('arm');setTimeout(function(){b.setAttribute('data-arm','');b.textContent='Remove';b.classList.remove('arm')},4000);return}body={action:'remove',user:u}}
+ else return;
+ call(body).then(function(j){m.textContent=a==='approve'?'Approved. They can sign in now.':a==='reject'?'Request rejected.':a==='reset'?'':'Done.';
+  if(a==='reset')m.innerHTML='Temporary password for '+esc(u)+': <b class="mono">'+esc(j.temp)+'</b>. Share it privately. They must choose their own at the next sign-in.';
+  loadUsers()}).catch(function(err){m.textContent=why(err)})});
+$('tabUsers').addEventListener('change',function(e){var s=e.target;
+ if(s.classList.contains('rs')&&!s.closest('.urow'))call({action:'setrole',user:s.getAttribute('data-u'),role:s.value}).then(function(){$('uMsg').textContent='Role updated.';loadUsers()}).catch(function(err){$('uMsg').textContent=why(err);loadUsers()})});
+
 /* ----- start ----- */
+if(API)$('auth').hidden=false;
 setDefaults();resetItems();restore();
-try{var tb=sessionStorage.getItem('mr_tab');if(tb==='req'||tb==='inv'||tb==='srch')showTab(tb)}catch(e){}
+try{var tb=sessionStorage.getItem('mr_tab');if(tb==='req'||tb==='dash'||tb==='inv'||tb==='srch')showTab(tb)}catch(e){}
 if(BADAPI)$('connMsg').textContent='That is not a Web App URL, so it was ignored. It must start with https://script.google.com/macros/s/ and end with /exec (not the Google Sheet link).';
-if(API){render();refresh();
- setInterval(function(){flush();var a=document.activeElement;if(document.hidden||editId!=null||(a&&a.closest&&a.closest('#repRows')))return;refresh()},20000)}
-else{R.localInit();K.localInit()}
+if(API){render();startAuth();
+ setInterval(function(){if(!ME)return;flush();var a=document.activeElement;if(document.hidden||editId!=null||(a&&a.closest&&a.closest('#repRows')))return;refresh()},20000)}
+else{R.localInit();K.localInit();applyAuthUI()}
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 </script>
