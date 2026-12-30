@@ -29,6 +29,9 @@ and inventory filed by asset. Data is stored in a Google Sheet through a Google 
 - Lost administrator access: add yourself back by clearing the `Users` tab, then run `makeSetupCode` again.
 - Redeploy after updating `Code.gs` (Deploy > Manage deployments > pencil > New version). Google will ask once to allow sending email.
 
+## If you see "An unknown error has occurred"
+That text comes from Google, not from this app. The script now retries by itself, so try the action again after a few seconds. If it keeps happening, open Apps Script, pick the function `selfTest`, click Run, and read View > Logs: each line says OK or FAIL for one step. Also check Executions (left menu) for the failed run. Using only one signed-in Google account in the browser (or a private window) avoids many such errors.
+
 ## Updating the inventory list
 Send the new inventory export and rebuild `inventory.json`, then upload it to the same folder.
 Format: `{"groups":[...],"units":[...],"items":[[code, description, groupIndex, unitIndex], ...]}`.

@@ -468,6 +468,7 @@ function netErr(e){var m=(e&&e.message)||'';return !e||e.name==='AbortError'||e.
 function why(e){var m=(e&&e.message)||'';
  if(m==='AUTH')return 'Please sign in again.';
  if(m==='FORBIDDEN')return 'You do not have permission to do that.';
+ if(/unknown error has occurred|Service invoked|Exception:/i.test(m))return 'Google had a temporary problem. Please wait a moment and try again.';
  if(e&&e.name==='AbortError')return 'The Web App took too long to answer. Check your signal and try again.';
  if(e&&e.name==='SyntaxError')return 'The Web App sent back a web page instead of data. In Apps Script set \u201cWho has access\u201d to Anyone and deploy a new version.';
  if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'Cannot reach the Web App. Check the URL, your internet, and that access is set to Anyone.';
