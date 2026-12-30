@@ -161,18 +161,10 @@ select.st{font-weight:700;border-radius:999px;border-color:var(--c);color:var(--
 .lrow .c{grid-area:c}.lrow .d{grid-area:d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow .q{grid-area:q;font-weight:700;text-align:right}.lrow .m{grid-area:m;font-weight:600}.lrow .w{grid-area:w;color:var(--muted);text-align:right;font-size:.9rem}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--border)}.srow:last-child{border-bottom:0}.srow small{color:var(--muted)}
 
-
-/* ===== Accounts ===== */
+/* ===== Sign-in ===== */
 .authwrap{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:6vh 1rem 2rem}
 .authbox{width:100%;max-width:440px}.authbrand{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}.authbrand svg{width:46px;height:46px;flex:none}
 .authbox form{display:grid;gap:.9rem}.authbox .card{margin-bottom:0}
-.linkbtn{background:none;border:0;color:var(--primary);text-decoration:underline;font-weight:600;padding:.3rem 0;min-height:40px;justify-self:start}
-.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;margin-left:.35rem}
-.urow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;padding:.7rem 0;border-bottom:1px solid var(--border)}.urow:last-child{border-bottom:0}
-.urow .ui{flex:1 1 200px;min-width:0}.urow small{display:block;color:var(--muted)}.urow select{width:auto;min-width:130px}
-#uAll td select{min-width:120px}#uAll td:nth-child(4){text-transform:capitalize}
-#meBtn{max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tabs button[hidden]{display:none}
 
 /* ===== Assets ===== */
 .invhead{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}.invhead h2{margin:0}
@@ -199,7 +191,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5r
  body{padding-bottom:88px}
  .banner p{display:none}.who{width:100%;justify-content:space-between}
  .grid,.item-grid{grid-template-columns:1fr}.card{padding:1rem}.dgrid{grid-template-columns:1fr}.dper{width:100%}.dk{gap:.3rem 1.4rem}.dk b{font-size:1.6rem}
- .tl{display:none}.ts{display:inline}.tabs button{font-size:.74rem;padding:.35rem .05rem;min-width:0}
+ .tl{display:none}.ts{display:inline}.tabs button{font-size:.78rem;padding:.35rem .1rem}
  .hrow{grid-template-columns:1fr}
  #dTop .hrow:nth-child(n+6),#dGroups .hrow:nth-child(n+6),#dLatest .lrow:nth-child(n+6),#ov tr:nth-child(n+6){display:none}
  .tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;margin:0;gap:0;padding:0 .3rem env(safe-area-inset-bottom,0px);background:var(--surface);border-top:1.5px solid var(--border);border-bottom:0}
@@ -225,37 +217,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5r
 </head>
 <body>
 <a class="skip" href="#form">Skip to form</a>
-<!-- Sign in, request access, first-time setup -->
+<!-- Sign in: one shared username and password -->
 <div id="auth" class="authwrap" role="dialog" aria-modal="true" aria-labelledby="authT" hidden>
 <div class="authbox">
 <div class="authbrand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 26 12 40a20 20 0 0 0 40 0C52 26 32 4 32 4z" fill="#bfe8fa" stroke="#12242f" stroke-width="2"/><circle cx="32" cy="38" r="9" fill="#b5601f"/><circle cx="32" cy="38" r="4" fill="#bfe8fa"/></svg>
 <div><h2 id="authT" style="margin:0">Materials Request Form</h2><div class="hint" style="margin:0">Team access only</div></div></div>
 <div class="card">
-<div id="aWait"><p style="margin:0">Connecting…</p></div>
-<div id="aErr" hidden><p id="aErrT" style="margin-top:0"></p><button type="button" class="btn" id="aRetry">Try again</button></div>
-<form id="aSign" novalidate hidden><h3 style="margin:0">Sign in</h3>
+<form id="aSign" novalidate><h3 style="margin:0">Sign in</h3>
 <div class="field"><label for="sUser">Username</label><input id="sUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></div>
 <div class="field"><label for="sPass">Password</label><input id="sPass" type="password" autocomplete="current-password" maxlength="100"></div>
-<button type="submit" class="submit">Sign in</button><button type="button" class="linkbtn" id="toReg">New here? Request access</button></form>
-<form id="aReg" novalidate hidden><h3 style="margin:0">Request access</h3><p class="hint" style="margin:0">An administrator must approve you before you can sign in.</p>
-<div class="field"><label for="rName">Full name</label><input id="rName" autocomplete="name" maxlength="60"></div>
-<div class="field"><label for="rUser">Username</label><input id="rUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"><div class="hint">3 to 30 letters, numbers, dot, dash or underscore</div></div>
-<div class="field"><label for="rPass">Password</label><input id="rPass" type="password" autocomplete="new-password" maxlength="100"><div class="hint">At least 8 characters</div></div>
-<div class="field"><label for="rPass2">Repeat password</label><input id="rPass2" type="password" autocomplete="new-password" maxlength="100"></div>
-<div class="field"><label for="rNote">Team or supervisor (optional)</label><input id="rNote" maxlength="80"></div>
-<button type="submit" class="submit">Send access request</button><button type="button" class="linkbtn" id="toSign">Back to sign in</button></form>
-<form id="aSetup" novalidate hidden><h3 style="margin:0">Create the administrator</h3><p class="hint" style="margin:0">First time only. Get the setup code by running makeSetupCode in Apps Script (see the README).</p>
-<div class="field"><label for="bCode">Setup code</label><input id="bCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></div>
-<div class="field"><label for="bName">Full name</label><input id="bName" autocomplete="name" maxlength="60"></div>
-<div class="field"><label for="bUser">Username</label><input id="bUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></div>
-<div class="field"><label for="bPass">Password</label><input id="bPass" type="password" autocomplete="new-password" maxlength="100"><div class="hint">At least 8 characters</div></div>
-<button type="submit" class="submit">Create administrator</button></form>
-<form id="aMust" novalidate hidden><h3 style="margin:0">Choose a new password</h3><p class="hint" style="margin:0">Your password was reset. Set your own to continue.</p>
-<div class="field"><label for="mOld">Temporary password</label><input id="mOld" type="password" autocomplete="current-password" maxlength="100"></div>
-<div class="field"><label for="mNew">New password</label><input id="mNew" type="password" autocomplete="new-password" maxlength="100"></div>
-<div class="field"><label for="mNew2">Repeat new password</label><input id="mNew2" type="password" autocomplete="new-password" maxlength="100"></div>
-<button type="submit" class="submit">Save new password</button></form>
-<div id="aDone" hidden><h3 style="margin-top:0">Request sent</h3><p>An administrator will review it. You can sign in as soon as you are approved.</p><button type="button" class="btn" id="doneBack">Back to sign in</button></div>
+<button type="submit" class="submit" id="aGo">Sign in</button></form>
 <div id="aMsg" class="error" role="alert" style="margin-top:.8rem"></div>
 </div></div></div>
 
@@ -265,7 +236,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5r
   <div><h1>Materials Request Form</h1><p>Hydraulics &amp; Plumbing · Technicians and Foremen</p></div>
   <div class="who"><span id="mode"></span>
 <button type="button" class="sm" id="themeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-<button type="button" class="sm" id="meBtn" hidden></button>
+<button type="button" class="sm" id="outBtn" hidden>Sign out</button>
 <button type="button" class="sm" id="instBtn">Add to home screen</button></div>
 </header>
 <div class="pipe" aria-hidden="true"></div>
@@ -275,14 +246,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5r
 <button type="button" id="tDash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Dashboard</span></button>
 <button type="button" id="tSrch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="tl">Item search</span><span class="ts">Search</span></button>
 <button type="button" id="tInv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span>Assets</span></button>
-<button type="button" id="tUsers" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3.5 2.4 3.5 5"/></svg><span>Users</span><span class="badge" id="pendBadge" hidden></span></button>
 </nav>
-<div id="acct" class="gate" hidden role="group" aria-labelledby="acctT"><strong id="acctT">Your account</strong><p class="hint" id="acctWho" style="margin:.2rem 0 .6rem"></p>
-<form id="pwForm" class="grid" novalidate><div class="field"><label for="pOld">Current password</label><input id="pOld" type="password" autocomplete="current-password" maxlength="100"></div>
-<div class="field"><label for="pNew">New password</label><input id="pNew" type="password" autocomplete="new-password" maxlength="100"></div>
-<div class="field"><label for="pNew2">Repeat new password</label><input id="pNew2" type="password" autocomplete="new-password" maxlength="100"></div>
-<div class="field" style="justify-content:flex-end"><button type="submit" class="btn">Change password</button></div></form>
-<div class="bar"><button type="button" class="alt btn" id="outBtn">Sign out</button><button type="button" class="alt btn" id="acctClose">Close</button></div><div id="acctMsg" class="hint" role="status" aria-live="polite"></div></div>
 <div id="tabNew">
 
 <section class="card">
@@ -358,16 +322,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5r
 <p class="hint">Follows the Month and Status filters. “Reorder” shows when stock is at or below the level, or below the open quantity. Foremen enter stock and levels.</p>
 </section>
 
-</div>
-<!-- Users: approvals and access (administrators only) -->
-<div id="tabUsers" hidden>
-<h2 style="margin:0 0 .3rem">Users</h2>
-<p class="hint" style="margin:0 0 1rem">People who ask for access wait here. Nobody sees any data until you approve them.</p>
-<section class="dp" aria-labelledby="uh1" style="margin-bottom:1rem"><h3 id="uh1">Waiting for approval</h3><div id="uPend"></div></section>
-<section class="dp" aria-labelledby="uh2"><h3 id="uh2">Members</h3>
-<div class="scroll" role="region" aria-label="Members" tabindex="0"><table id="uAllT" style="min-width:640px"><thead><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="uAll"></tbody></table></div></section>
-<div id="uMsg" class="hint" role="status" aria-live="polite" style="margin-top:.8rem"></div>
-<p class="hint">Technician: sends requests and sees only their own. Foreman: sees and manages everything. Administrator: everything, plus this page.</p>
 </div>
 <!-- Dashboard: everything at a glance -->
 <div id="tabDash" hidden>
@@ -449,7 +403,7 @@ function kv(n,l,w){return'<span'+(w?' class="warn"':'')+'><b>'+n+'</b>'+l+'</spa
 var API=(window.MR_CONFIG&&window.MR_CONFIG.apiUrl)||ls('mr_api')||'';
 var BADAPI='';
 if(API&&!/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[^\/]+\/exec$/.test(API)){BADAPI=API;API='';ls('mr_api','')}
-var inflight=0,flushing=false,lastHash='',OUT=[],loaded=!API,TOKEN=ls('mr_tok')||'',ME=null;
+var inflight=0,flushing=false,lastHash='',OUT=[],loaded=!API,TOKEN=ls('mr_tok')||'';
 try{OUT=JSON.parse(ls('mr_outbox')||'[]');if(!Array.isArray(OUT))OUT=[]}catch(e){OUT=[]}
 function saveOut(){ls('mr_outbox',JSON.stringify(OUT))}
 /* One POST to the Web App, abandoned after 25 seconds */
@@ -460,14 +414,12 @@ function call(body){
   .then(function(r){return r.json()})
   .then(function(j){clearTimeout(t);
    if(j&&j.error){
-    if(j.error==='AUTH'&&TOKEN){TOKEN='';ME=null;ls('mr_tok','');authShow('aSign','Your session ended. Please sign in again.')}
-    else if(j.error==='MUST_CHANGE')authShow('aMust','Choose a new password to continue.');
+    if(j.error==='AUTH'&&TOKEN){TOKEN='';ls('mr_tok','');$('outBtn').hidden=true;authShow('Your session ended. Please sign in again.')}
     throw new Error(j.error)}
    return j},function(e){clearTimeout(t);throw e})}
 function netErr(e){var m=(e&&e.message)||'';return !e||e.name==='AbortError'||e.name==='SyntaxError'||/Failed to fetch|NetworkError|Load failed/i.test(m)}
 function why(e){var m=(e&&e.message)||'';
  if(m==='AUTH')return 'Please sign in again.';
- if(m==='FORBIDDEN')return 'You do not have permission to do that.';
  if(/unknown error has occurred|Service invoked|Exception:/i.test(m))return 'Google had a temporary problem. Please wait a moment and try again.';
  if(e&&e.name==='AbortError')return 'The Web App took too long to answer. Check your signal and try again.';
  if(e&&e.name==='SyntaxError')return 'The Web App sent back a web page instead of data. In Apps Script set \u201cWho has access\u201d to Anyone and deploy a new version.';
@@ -475,8 +427,8 @@ function why(e){var m=(e&&e.message)||'';
  return m||'Something went wrong. Try again.'}
 function fail(e){note(why(e))}
 /* Writes never get lost: if the network is down they wait in the outbox and are retried in order */
-function send(body){var u=ME?ME.user:'';return call(body).catch(function(e){if(netErr(e)||(e&&e.message)==='AUTH'){OUT.push(body);ls('mr_outbox_user',u);saveOut();render();return}throw e})}
-function flush(){if(!API||!OUT.length||flushing||!ME)return;flushing=true;
+function send(body){return call(body).catch(function(e){if(netErr(e)||(e&&e.message)==='AUTH'){OUT.push(body);saveOut();render();return}throw e})}
+function flush(){if(!API||!OUT.length||flushing||!TOKEN)return;flushing=true;
  call(OUT[0]).then(function(){OUT.shift();saveOut();flushing=false;render();if(OUT.length)flush();else refresh()},
   function(e){flushing=false;if(!netErr(e)&&(e&&e.message)!=='AUTH'){OUT.shift();saveOut();fail(e);render()}})}
 function write(body,ok){inflight++;
@@ -499,10 +451,9 @@ function Col(name){
 var R=Col('requests'),K=Col('stock');
 function key(code){return String(code).toLowerCase().replace(/[^a-z0-9_-]/g,'_').slice(0,100)||'x'}
 
-function roleOf(){return !API?'admin':(ME?ME.role:'')}
-var fore=function(){var r=roleOf();return r==='foreman'||r==='admin'},sup=function(){return false};
+var role='fore',fore=function(){return true},sup=function(){return false};
 var editId=null,armId=null,cur=[],rowLimit=200;
-function apply(){$('gsBar').hidden=!fore();$('conn').hidden=!!API}
+function apply(){$('gsBar').hidden=false;$('conn').hidden=!!API}
 /* ----- Dashboard ----- */
 function monthShort(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-GB',{month:'short'})}
 function dFrom(){var v=$('dPeriod').value,d=new Date();
@@ -564,7 +515,7 @@ $('dAssets').addEventListener('click',function(e){var b=e.target.closest('.arow'
 function fmtMonth(v){var p=String(v).split('-');return p.length<2?v:new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}
 function late(r){return(r.status==='pending'||r.status==='ordered')&&(Date.now()-new Date(r.date).getTime())/864e5>7}
 function today(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
-function setDefaults(){$('date').value=today();$('by').value=ME?ME.name:(ls('mr_by')||'')}
+function setDefaults(){$('date').value=today();$('by').value=ls('mr_by')||''}
 
 /* ----- repeating item rows ----- */
 var box=$('items'),n=0,justSubmitted=false;
@@ -702,9 +653,9 @@ function restore(){var d;try{d=JSON.parse(ls('mr_draft')||'null')}catch(e){d=nul
 
 /* ----- Google Sheet connection ----- */
 function gmsg(t){$('gsMsg').textContent=t}
-function refresh(){if(!API||!ME)return Promise.resolve();
+function refresh(){if(!API||!TOKEN)return Promise.resolve();
  flush();if(OUT.length||inflight)return Promise.resolve();   // never replace unsent changes with older server data
- return call({action:'list',h:lastHash}).then(function(j){loaded=true;if(j.same){render();return}lastHash=j.h||'';if(j.me){ME=j.me;applyAuthUI()}if(j.pending!=null)setBadge(j.pending);R.load(j.requests||[]);K.load(j.stock||[]);render();gmsg('')})
+ return call({action:'list',h:lastHash}).then(function(j){loaded=true;if(j.same){render();return}lastHash=j.h||'';R.load(j.requests||[]);K.load(j.stock||[]);render();gmsg('')})
   .catch(function(e){loaded=true;gmsg(why(e));render()})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 window.addEventListener('online',function(){refresh()});
@@ -793,12 +744,12 @@ $('invXl').addEventListener('click',function(){if(!invData.length){imsg('Nothing
  var blob=new Blob([data],{type:fn.slice(-4)==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv'});
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();imsg('Saved '+fn)});
 /* Tabs */
-function showTab(t){var m={nw:['tabNew','tNew'],req:['tabReq','tReq'],dash:['tabDash','tDash'],inv:['tabInv','tInv'],srch:['tabSrch','tSrch'],users:['tabUsers','tUsers']};if(!can(t))t='nw';
+function showTab(t){var m={nw:['tabNew','tNew'],req:['tabReq','tReq'],dash:['tabDash','tDash'],inv:['tabInv','tInv'],srch:['tabSrch','tSrch']};
  Object.keys(m).forEach(function(k){var on=k===t;$(m[k][0]).hidden=!on;if(on)$(m[k][1]).setAttribute('aria-current','page');else $(m[k][1]).removeAttribute('aria-current')});
- if(t==='inv')renderInv(R.list());if(t==='dash')renderDash(R.list());if(t==='users')loadUsers();
+ if(t==='inv')renderInv(R.list());if(t==='dash')renderDash(R.list());
  try{sessionStorage.setItem('mr_tab',t)}catch(e){}}
 $('tSrch').addEventListener('click',function(){showTab('srch')});
-$('tNew').addEventListener('click',function(){showTab('nw')});$('tDash').addEventListener('click',function(){showTab('dash')});$('tUsers').addEventListener('click',function(){showTab('users')});
+$('tNew').addEventListener('click',function(){showTab('nw')});$('tDash').addEventListener('click',function(){showTab('dash')});
 $('tReq').addEventListener('click',function(){showTab('req')});$('tInv').addEventListener('click',function(){showTab('inv')});
 
 /* ----- Inventory master list: item code -> description (like a VLOOKUP), plus the search tab ----- */
@@ -872,87 +823,28 @@ $('themeBtn').addEventListener('click',function(){var r=document.documentElement
  var dark=cur?cur==='dark':window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
  r.setAttribute('data-theme',dark?'light':'dark');ls('mr_theme',dark?'light':'dark')});
 
-/* ----- Accounts: sign in, roles, approvals ----- */
-var PANELS=['aWait','aErr','aSign','aReg','aSetup','aMust','aDone'];
-function authShow(p,msg){$('auth').hidden=false;PANELS.forEach(function(x){$(x).hidden=x!==p});$('aMsg').textContent=msg||'';
- var f=$(p).querySelector('input');if(f)setTimeout(function(){f.focus()},60)}
-function busy(on){document.querySelectorAll('#auth button').forEach(function(b){b.disabled=on})}
-function can(t){var r=roleOf();return t==='nw'||t==='req'||t==='srch'||((t==='dash'||t==='inv')&&(r==='foreman'||r==='admin'))||(t==='users'&&r==='admin')}
-function setBadge(n){var b=$('pendBadge');b.hidden=!n;b.textContent=n}
-/* Tabs, name box and buttons follow the signed-in role */
-function applyAuthUI(){
- $('tDash').hidden=!can('dash');$('tInv').hidden=!can('inv');$('tUsers').hidden=!can('users');
- $('meBtn').hidden=!ME;if(ME){$('meBtn').textContent=ME.name+' \u00b7 '+ME.role;$('by').value=ME.name;$('by').readOnly=true}else $('by').readOnly=false;
- $('gsBar').hidden=!fore();
- var cur=document.querySelector('.tabs [aria-current]');if(cur&&cur.hidden)showTab('nw')}
-function enter(){$('auth').hidden=true;applyAuthUI();
- if(API&&OUT.length&&ME&&ls('mr_outbox_user')&&ls('mr_outbox_user')!==ME.user){OUT=[];saveOut()}   // never send another person's unsent requests
- if(API){render();refresh();flush()}
- try{var tb=sessionStorage.getItem('mr_tab');if(tb&&tb!=='nw')showTab(tb)}catch(e){}}
-function startAuth(){authShow('aWait');
- call({action:'status'}).then(function(s){
-  if(s.needsSetup){authShow('aSetup');return}
-  if(!TOKEN){authShow('aSign');return}
-  return call({action:'me'}).then(function(j){ME=j.me;if(ME.must){authShow('aMust');return}enter()})
- }).catch(function(e){if((e&&e.message)==='AUTH')return;$('aErrT').textContent=why(e);authShow('aErr')})}
-function done(j){TOKEN=j.token;ls('mr_tok',TOKEN);ME=j.me}
-function bad(err){busy(false);$('aMsg').textContent=err.message==='PENDING'?'Your request is waiting for approval. You can sign in once an administrator approves it.':err.message==='INACTIVE'?'Your access is not active. Ask the administrator.':why(err)}
-function val(id){return $(id).value.trim()}
-$('aRetry').addEventListener('click',startAuth);
-$('toReg').addEventListener('click',function(){authShow('aReg')});$('toSign').addEventListener('click',function(){authShow('aSign')});$('doneBack').addEventListener('click',function(){authShow('aSign')});
-$('aSign').addEventListener('submit',function(e){e.preventDefault();var u=val('sUser'),p=$('sPass').value;
- if(!u||!p){$('aMsg').textContent='Enter your username and password.';return}
- busy(true);call({action:'login',user:u,pass:p}).then(function(j){busy(false);done(j);$('sPass').value='';if(ME.must){authShow('aMust');return}enter()},bad)});
-$('aReg').addEventListener('submit',function(e){e.preventDefault();
- if(val('rName').length<2){$('aMsg').textContent='Enter your full name.';return}
- if($('rPass').value!==$('rPass2').value){$('aMsg').textContent='The two passwords do not match.';return}
- busy(true);call({action:'register',name:val('rName'),user:val('rUser'),pass:$('rPass').value,note:val('rNote')}).then(function(){busy(false);$('rPass').value=$('rPass2').value='';authShow('aDone')},bad)});
-$('aSetup').addEventListener('submit',function(e){e.preventDefault();busy(true);
- call({action:'bootstrap',code:val('bCode'),name:val('bName'),user:val('bUser'),pass:$('bPass').value}).then(function(j){busy(false);done(j);$('bPass').value='';enter()},bad)});
-$('aMust').addEventListener('submit',function(e){e.preventDefault();
- if($('mNew').value!==$('mNew2').value){$('aMsg').textContent='The two new passwords do not match.';return}
- busy(true);call({action:'passwd',old:$('mOld').value,pass:$('mNew').value}).then(function(j){busy(false);done(j);$('mOld').value=$('mNew').value=$('mNew2').value='';enter()},bad)});
-/* Account panel */
-$('meBtn').addEventListener('click',function(){var a=$('acct');a.hidden=!a.hidden;if(!a.hidden){$('acctWho').textContent='Signed in as '+ME.name+' ('+ME.user+'), '+ME.role+'.';$('acctMsg').textContent='';$('pOld').focus()}});
-$('acctClose').addEventListener('click',function(){$('acct').hidden=true});
-$('pwForm').addEventListener('submit',function(e){e.preventDefault();var m=$('acctMsg');
- if($('pNew').value!==$('pNew2').value){m.textContent='The two new passwords do not match.';return}
- call({action:'passwd',old:$('pOld').value,pass:$('pNew').value}).then(function(j){done(j);$('pOld').value=$('pNew').value=$('pNew2').value='';m.textContent='Password changed.'},function(err){m.textContent=why(err)})});
+/* ----- Sign in: one shared username and password, checked by the Google script ----- */
+function authShow(msg){$('auth').hidden=false;$('aMsg').textContent=msg||'';setTimeout(function(){var f=$('sUser').value?$('sPass'):$('sUser');if(f)f.focus()},60)}
+function enter(){$('auth').hidden=true;$('outBtn').hidden=false;if(API){render();refresh();flush()}}
+$('aSign').addEventListener('submit',function(e){e.preventDefault();var u=$('sUser').value.trim(),p=$('sPass').value;
+ if(!u||!p){$('aMsg').textContent='Enter the username and password.';return}
+ var go=$('aGo');go.disabled=true;
+ call({action:'login',user:u,pass:p}).then(function(j){go.disabled=false;TOKEN=j.token;ls('mr_tok',TOKEN);$('sPass').value='';enter()},
+  function(err){go.disabled=false;$('aMsg').textContent=why(err)})});
 var outArm=false;
-$('outBtn').addEventListener('click',function(){
- if(OUT.length&&!outArm){outArm=true;$('acctMsg').textContent=OUT.length+' request'+(OUT.length===1?' has':'s have')+' not been sent yet and would be lost. Press Sign out again to continue.';return}
- outArm=false;TOKEN='';ME=null;ls('mr_tok','');ls('mr_draft','');lastHash='';R.load([]);K.load([]);$('acct').hidden=true;setBadge(0);applyAuthUI();showTab('nw');authShow('aSign')});
-/* Users page (administrators) */
-function roleSel(cur,u,name){return'<select class="rs" data-u="'+esc(u)+'" aria-label="Role for '+esc(name)+'">'+['technician','foreman','admin'].map(function(r){return'<option value="'+r+'"'+(r===cur?' selected':'')+'>'+r.charAt(0).toUpperCase()+r.slice(1)+'</option>'}).join('')+'</select>'}
-function loadUsers(){if(!ME||ME.role!=='admin')return;call({action:'users'}).then(function(j){renderUsers(j.users)}).catch(function(e){$('uMsg').textContent=why(e)})}
-function renderUsers(us){var pend=us.filter(function(u){return u.status==='pending'}),rest=us.filter(function(u){return u.status!=='pending'});setBadge(pend.length);
- $('uPend').innerHTML=pend.length?pend.map(function(u){return'<div class="urow"><div class="ui"><b>'+esc(u.name)+'</b><small>'+esc(u.user)+(u.note?' \u00b7 '+esc(u.note):'')+' \u00b7 asked '+esc(String(u.created).slice(0,10))+'</small></div>'+roleSel('technician',u.user,u.name)+'<button type="button" class="btn" data-a="approve" data-u="'+esc(u.user)+'">Approve</button><button type="button" class="alt btn" data-a="reject" data-u="'+esc(u.user)+'">Reject</button></div>'}).join(''):'<div class="empty" style="padding:1rem 0">Nobody is waiting for approval.</div>';
- $('uAll').innerHTML=rest.map(function(u){var self=ME&&u.user===ME.user,q='" data-u="'+esc(u.user)+'">';
-  var act=self?'You':(u.status==='approved'?'<button type="button" class="sm" data-a="disable'+q+'Disable</button> ':'<button type="button" class="sm" data-a="enable'+q+'Enable</button> ')+'<button type="button" class="sm" data-a="reset'+q+'Reset password</button> <button type="button" class="sm" data-a="remove'+q+'Remove</button>';
-  return'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.user)+'</td><td>'+(self?esc(u.role):roleSel(u.role,u.user,u.name))+'</td><td>'+esc(u.status)+'</td><td>'+act+'</td></tr>'}).join('');
- stackLabels($('uAllT'))}
-$('tabUsers').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var a=b.getAttribute('data-a'),u=b.getAttribute('data-u'),m=$('uMsg'),body;
- if(a==='approve')body={action:'approve',user:u,role:b.closest('.urow').querySelector('select.rs').value};
- else if(a==='reject')body={action:'reject',user:u};
- else if(a==='disable')body={action:'setstatus',user:u,status:'disabled'};
- else if(a==='enable')body={action:'setstatus',user:u,status:'approved'};
- else if(a==='reset')body={action:'reset',user:u};
- else if(a==='remove'){if(b.getAttribute('data-arm')!=='1'){b.setAttribute('data-arm','1');b.textContent='Sure?';b.classList.add('arm');setTimeout(function(){b.setAttribute('data-arm','');b.textContent='Remove';b.classList.remove('arm')},4000);return}body={action:'remove',user:u}}
- else return;
- call(body).then(function(j){m.textContent=a==='approve'?'Approved. They can sign in now.':a==='reject'?'Request rejected.':a==='reset'?'':'Done.';
-  if(a==='reset')m.innerHTML='Temporary password for '+esc(u)+': <b class="mono">'+esc(j.temp)+'</b>. Share it privately. They must choose their own at the next sign-in.';
-  loadUsers()}).catch(function(err){m.textContent=why(err)})});
-$('tabUsers').addEventListener('change',function(e){var s=e.target;
- if(s.classList.contains('rs')&&!s.closest('.urow'))call({action:'setrole',user:s.getAttribute('data-u'),role:s.value}).then(function(){$('uMsg').textContent='Role updated.';loadUsers()}).catch(function(err){$('uMsg').textContent=why(err);loadUsers()})});
+$('outBtn').addEventListener('click',function(){var b=$('outBtn');
+ if(OUT.length&&!outArm){outArm=true;b.textContent=OUT.length+' unsent. Tap again to sign out';setTimeout(function(){outArm=false;b.textContent='Sign out'},5000);return}
+ outArm=false;b.textContent='Sign out';TOKEN='';ls('mr_tok','');ls('mr_draft','');lastHash='';R.load([]);K.load([]);b.hidden=true;authShow('')});
+if(API&&!TOKEN)authShow('');
+if(API&&TOKEN)$('outBtn').hidden=false;
 
 /* ----- start ----- */
-if(API)$('auth').hidden=false;
 setDefaults();resetItems();restore();
 try{var tb=sessionStorage.getItem('mr_tab');if(tb==='req'||tb==='dash'||tb==='inv'||tb==='srch')showTab(tb)}catch(e){}
 if(BADAPI)$('connMsg').textContent='That is not a Web App URL, so it was ignored. It must start with https://script.google.com/macros/s/ and end with /exec (not the Google Sheet link).';
-if(API){render();startAuth();
- setInterval(function(){if(!ME)return;flush();var a=document.activeElement;if(document.hidden||editId!=null||(a&&a.closest&&a.closest('#repRows')))return;refresh()},20000)}
-else{R.localInit();K.localInit();applyAuthUI()}
+if(API){render();refresh();
+ setInterval(function(){if(!TOKEN)return;flush();var a=document.activeElement;if(document.hidden||editId!=null||(a&&a.closest&&a.closest('#repRows')))return;refresh()},20000)}
+else{R.localInit();K.localInit()}
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 </script>

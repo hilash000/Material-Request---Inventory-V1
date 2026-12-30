@@ -1,6 +1,6 @@
 /* Minimal service worker: lets the form install as an app and open quickly.
    Requests to Google (the shared list) are never cached or intercepted. */
-var CACHE = 'mr-v6';
+var CACHE = 'mr-v7';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'inventory.json', 'icon-192.png', 'icon-512.png', 'fonts/barlow-semi-condensed-latin-400-normal.woff2', 'fonts/barlow-semi-condensed-latin-500-normal.woff2', 'fonts/barlow-semi-condensed-latin-600-normal.woff2', 'fonts/barlow-semi-condensed-latin-700-normal.woff2', 'fonts/ibm-plex-mono-latin-500-normal.woff2'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

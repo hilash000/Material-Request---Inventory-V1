@@ -20,17 +20,14 @@ and inventory filed by asset. Data is stored in a Google Sheet through a Google 
    `Code.gs` to GitHub Pages (or any web host). Open the site's address.
 3. After changing `Code.gs`: Deploy > Manage deployments > pencil > New version > Deploy (URL stays the same).
 
-## Accounts
-- Everyone signs in with a username and password. New people tap **Request access**; they can do nothing until an administrator approves them in the **Users** tab (the owner also gets an email).
-- **Technician**: New request, their own requests, Item search. **Foreman**: also Dashboard and Assets, and can change status, edit, delete and set stock for everyone. **Administrator**: everything, plus approving people, changing roles, disabling, resetting passwords and removing members.
-- The rules are enforced in `Code.gs` (the page only hides what a person may not use). A technician's own requests are the only ones the server sends them.
-- **First administrator**: in Apps Script choose `makeSetupCode` and Run, copy the 8-digit code from the execution log, open the form and use "Create the administrator". The code works once.
-- Passwords are stored only as salted hashes in the `Users` tab. Five wrong passwords lock an account for 15 minutes. A session lasts 12 hours. Resetting, changing a password or disabling someone signs them out everywhere.
-- Lost administrator access: add yourself back by clearing the `Users` tab, then run `makeSetupCode` again.
-- Redeploy after updating `Code.gs` (Deploy > Manage deployments > pencil > New version). Google will ask once to allow sending email.
+## Sign-in
+- One shared username and password for the whole team. It is checked by `Code.gs` on the server: without a valid sign-in the script sends no data and accepts no changes.
+- The current values are at the top of `Code.gs` (`ACCESS_USER` and `ACCESS_PASS`). To change the password, edit it there, save, and deploy a new version (Deploy > Manage deployments > pencil > New version > Deploy). Everyone is signed out and must use the new password.
+- A sign-in lasts 7 days on a phone. **Sign out** (top bar) ends it. After 10 wrong guesses in total, sign-in pauses for 15 minutes.
+- Anyone who has the username and password can add, edit and delete requests, so share them only with your team. A short, common password can be guessed: use a longer one if the data matters.
 
 ## If you see "An unknown error has occurred"
-That text comes from Google, not from this app. The script now retries by itself, so try the action again after a few seconds. If it keeps happening, open Apps Script, pick the function `selfTest`, click Run, and read View > Logs: each line says OK or FAIL for one step. Also check Executions (left menu) for the failed run. Using only one signed-in Google account in the browser (or a private window) avoids many such errors.
+That text comes from Google, not from this app. The script retries by itself, so try again after a few seconds. If it keeps happening, open Apps Script, pick the function `selfTest`, click Run, and read View > Logs: each line says OK or FAIL for one step.
 
 ## Updating the inventory list
 Send the new inventory export and rebuild `inventory.json`, then upload it to the same folder.
@@ -51,7 +48,7 @@ Format: `{"groups":[...],"units":[...],"items":[[code, description, groupIndex, 
   long lists show 200 rows at a time.
 - **Validated twice**: the page and the script both check required fields, quantity (1-100000) and text length.
   Text is stored as plain text, so nothing typed can run as a spreadsheet formula, and the page never runs typed HTML.
-- **Accounts and approval**: see "Accounts" below.
+- **Sign-in**: see "Sign-in" below.
 
 ## Limits
 - The Requests tab holds data for the form; do not add or delete its rows by hand.
