@@ -161,11 +161,6 @@ select.st{font-weight:700;border-radius:999px;border-color:var(--c);color:var(--
 .lrow .c{grid-area:c}.lrow .d{grid-area:d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow .q{grid-area:q;font-weight:700;text-align:right}.lrow .m{grid-area:m;font-weight:600}.lrow .w{grid-area:w;color:var(--muted);text-align:right;font-size:.9rem}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--border)}.srow:last-child{border-bottom:0}.srow small{color:var(--muted)}
 
-/* ===== Sign-in ===== */
-.authwrap{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:6vh 1rem 2rem}
-.authbox{width:100%;max-width:440px}.authbrand{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}.authbrand svg{width:46px;height:46px;flex:none}
-.authbox form{display:grid;gap:.9rem}.authbox .card{margin-bottom:0}
-
 /* ===== Assets ===== */
 .invhead{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}.invhead h2{margin:0}
 .acard{border:1.5px solid var(--border);border-radius:12px;margin-bottom:.7rem;background:var(--surface)}
@@ -217,26 +212,12 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin:1.4rem 0 .5r
 </head>
 <body>
 <a class="skip" href="#form">Skip to form</a>
-<!-- Sign in: one shared username and password -->
-<div id="auth" class="authwrap" role="dialog" aria-modal="true" aria-labelledby="authT" hidden>
-<div class="authbox">
-<div class="authbrand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 26 12 40a20 20 0 0 0 40 0C52 26 32 4 32 4z" fill="#bfe8fa" stroke="#12242f" stroke-width="2"/><circle cx="32" cy="38" r="9" fill="#b5601f"/><circle cx="32" cy="38" r="4" fill="#bfe8fa"/></svg>
-<div><h2 id="authT" style="margin:0">Materials Request Form</h2><div class="hint" style="margin:0">Team access only</div></div></div>
-<div class="card">
-<form id="aSign" novalidate><h3 style="margin:0">Sign in</h3>
-<div class="field"><label for="sUser">Username</label><input id="sUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></div>
-<div class="field"><label for="sPass">Password</label><input id="sPass" type="password" autocomplete="current-password" maxlength="100"></div>
-<button type="submit" class="submit" id="aGo">Sign in</button></form>
-<div id="aMsg" class="error" role="alert" style="margin-top:.8rem"></div>
-</div></div></div>
-
 <main class="container">
 <header class="banner">
   <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 4C32 4 12 26 12 40a20 20 0 0 0 40 0C52 26 32 4 32 4z" fill="#bfe8fa" stroke="#fff" stroke-width="2"/><circle cx="32" cy="38" r="9" fill="#b8692f"/><circle cx="32" cy="38" r="4" fill="#bfe8fa"/></svg>
   <div><h1>Materials Request Form</h1><p>Hydraulics &amp; Plumbing · Technicians and Foremen</p></div>
   <div class="who"><span id="mode"></span>
 <button type="button" class="sm" id="themeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-<button type="button" class="sm" id="outBtn" hidden>Sign out</button>
 <button type="button" class="sm" id="instBtn">Add to home screen</button></div>
 </header>
 <div class="pipe" aria-hidden="true"></div>
@@ -403,23 +384,17 @@ function kv(n,l,w){return'<span'+(w?' class="warn"':'')+'><b>'+n+'</b>'+l+'</spa
 var API=(window.MR_CONFIG&&window.MR_CONFIG.apiUrl)||ls('mr_api')||'';
 var BADAPI='';
 if(API&&!/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[^\/]+\/exec$/.test(API)){BADAPI=API;API='';ls('mr_api','')}
-var inflight=0,flushing=false,lastHash='',OUT=[],loaded=!API,TOKEN=ls('mr_tok')||'';
+var inflight=0,flushing=false,lastHash='',OUT=[],loaded=!API;
 try{OUT=JSON.parse(ls('mr_outbox')||'[]');if(!Array.isArray(OUT))OUT=[]}catch(e){OUT=[]}
 function saveOut(){ls('mr_outbox',JSON.stringify(OUT))}
 /* One POST to the Web App, abandoned after 25 seconds */
 function call(body){
- body=Object.assign({token:TOKEN},body);
  var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},25000);
  return fetch(API,{method:'POST',body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
   .then(function(r){return r.json()})
-  .then(function(j){clearTimeout(t);
-   if(j&&j.error){
-    if(j.error==='AUTH'&&TOKEN){TOKEN='';ls('mr_tok','');$('outBtn').hidden=true;authShow('Your session ended. Please sign in again.')}
-    throw new Error(j.error)}
-   return j},function(e){clearTimeout(t);throw e})}
+  .then(function(j){clearTimeout(t);if(j&&j.error)throw new Error(j.error);return j},function(e){clearTimeout(t);throw e})}
 function netErr(e){var m=(e&&e.message)||'';return !e||e.name==='AbortError'||e.name==='SyntaxError'||/Failed to fetch|NetworkError|Load failed/i.test(m)}
 function why(e){var m=(e&&e.message)||'';
- if(m==='AUTH')return 'Please sign in again.';
  if(/unknown error has occurred|Service invoked|Exception:/i.test(m))return 'Google had a temporary problem. Please wait a moment and try again.';
  if(e&&e.name==='AbortError')return 'The Web App took too long to answer. Check your signal and try again.';
  if(e&&e.name==='SyntaxError')return 'The Web App sent back a web page instead of data. In Apps Script set \u201cWho has access\u201d to Anyone and deploy a new version.';
@@ -427,10 +402,10 @@ function why(e){var m=(e&&e.message)||'';
  return m||'Something went wrong. Try again.'}
 function fail(e){note(why(e))}
 /* Writes never get lost: if the network is down they wait in the outbox and are retried in order */
-function send(body){return call(body).catch(function(e){if(netErr(e)||(e&&e.message)==='AUTH'){OUT.push(body);saveOut();render();return}throw e})}
-function flush(){if(!API||!OUT.length||flushing||!TOKEN)return;flushing=true;
+function send(body){return call(body).catch(function(e){if(netErr(e)){OUT.push(body);saveOut();render();return}throw e})}
+function flush(){if(!API||!OUT.length||flushing)return;flushing=true;
  call(OUT[0]).then(function(){OUT.shift();saveOut();flushing=false;render();if(OUT.length)flush();else refresh()},
-  function(e){flushing=false;if(!netErr(e)&&(e&&e.message)!=='AUTH'){OUT.shift();saveOut();fail(e);render()}})}
+  function(e){flushing=false;if(!netErr(e)){OUT.shift();saveOut();fail(e);render()}})}
 function write(body,ok){inflight++;
  return send(body).then(function(){if(ok)ok()}).catch(fail).then(function(){inflight--;if(!inflight)setTimeout(refresh,400)})}
 function Col(name){
@@ -653,7 +628,7 @@ function restore(){var d;try{d=JSON.parse(ls('mr_draft')||'null')}catch(e){d=nul
 
 /* ----- Google Sheet connection ----- */
 function gmsg(t){$('gsMsg').textContent=t}
-function refresh(){if(!API||!TOKEN)return Promise.resolve();
+function refresh(){if(!API)return Promise.resolve();
  flush();if(OUT.length||inflight)return Promise.resolve();   // never replace unsent changes with older server data
  return call({action:'list',h:lastHash}).then(function(j){loaded=true;if(j.same){render();return}lastHash=j.h||'';R.load(j.requests||[]);K.load(j.stock||[]);render();gmsg('')})
   .catch(function(e){loaded=true;gmsg(why(e));render()})}
@@ -823,27 +798,12 @@ $('themeBtn').addEventListener('click',function(){var r=document.documentElement
  var dark=cur?cur==='dark':window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
  r.setAttribute('data-theme',dark?'light':'dark');ls('mr_theme',dark?'light':'dark')});
 
-/* ----- Sign in: one shared username and password, checked by the Google script ----- */
-function authShow(msg){$('auth').hidden=false;$('aMsg').textContent=msg||'';setTimeout(function(){var f=$('sUser').value?$('sPass'):$('sUser');if(f)f.focus()},60)}
-function enter(){$('auth').hidden=true;$('outBtn').hidden=false;if(API){render();refresh();flush()}}
-$('aSign').addEventListener('submit',function(e){e.preventDefault();var u=$('sUser').value.trim(),p=$('sPass').value;
- if(!u||!p){$('aMsg').textContent='Enter the username and password.';return}
- var go=$('aGo');go.disabled=true;
- call({action:'login',user:u,pass:p}).then(function(j){go.disabled=false;TOKEN=j.token;ls('mr_tok',TOKEN);$('sPass').value='';enter()},
-  function(err){go.disabled=false;$('aMsg').textContent=why(err)})});
-var outArm=false;
-$('outBtn').addEventListener('click',function(){var b=$('outBtn');
- if(OUT.length&&!outArm){outArm=true;b.textContent=OUT.length+' unsent. Tap again to sign out';setTimeout(function(){outArm=false;b.textContent='Sign out'},5000);return}
- outArm=false;b.textContent='Sign out';TOKEN='';ls('mr_tok','');ls('mr_draft','');lastHash='';R.load([]);K.load([]);b.hidden=true;authShow('')});
-if(API&&!TOKEN)authShow('');
-if(API&&TOKEN)$('outBtn').hidden=false;
-
 /* ----- start ----- */
 setDefaults();resetItems();restore();
 try{var tb=sessionStorage.getItem('mr_tab');if(tb==='req'||tb==='dash'||tb==='inv'||tb==='srch')showTab(tb)}catch(e){}
 if(BADAPI)$('connMsg').textContent='That is not a Web App URL, so it was ignored. It must start with https://script.google.com/macros/s/ and end with /exec (not the Google Sheet link).';
 if(API){render();refresh();
- setInterval(function(){if(!TOKEN)return;flush();var a=document.activeElement;if(document.hidden||editId!=null||(a&&a.closest&&a.closest('#repRows')))return;refresh()},20000)}
+ setInterval(function(){flush();var a=document.activeElement;if(document.hidden||editId!=null||(a&&a.closest&&a.closest('#repRows')))return;refresh()},20000)}
 else{R.localInit();K.localInit()}
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});
 })();

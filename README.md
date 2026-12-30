@@ -20,11 +20,9 @@ and inventory filed by asset. Data is stored in a Google Sheet through a Google 
    `Code.gs` to GitHub Pages (or any web host). Open the site's address.
 3. After changing `Code.gs`: Deploy > Manage deployments > pencil > New version > Deploy (URL stays the same).
 
-## Sign-in
-- One shared username and password for the whole team. It is checked by `Code.gs` on the server: without a valid sign-in the script sends no data and accepts no changes.
-- The current values are at the top of `Code.gs` (`ACCESS_USER` and `ACCESS_PASS`). To change the password, edit it there, save, and deploy a new version (Deploy > Manage deployments > pencil > New version > Deploy). Everyone is signed out and must use the new password.
-- A sign-in lasts 7 days on a phone. **Sign out** (top bar) ends it. After 10 wrong guesses in total, sign-in pauses for 15 minutes.
-- Anyone who has the username and password can add, edit and delete requests, so share them only with your team. A short, common password can be guessed: use a longer one if the data matters.
+## Access
+- There is **no sign-in**: anyone who has the link can add, edit, delete and change the status of requests. Share the link only with your team.
+- Mistakes can be undone with the Google Sheet's File > Version history.
 
 ## If you see "An unknown error has occurred"
 That text comes from Google, not from this app. The script retries by itself, so try again after a few seconds. If it keeps happening, open Apps Script, pick the function `selfTest`, click Run, and read View > Logs: each line says OK or FAIL for one step.
@@ -48,7 +46,7 @@ Format: `{"groups":[...],"units":[...],"items":[[code, description, groupIndex, 
   long lists show 200 rows at a time.
 - **Validated twice**: the page and the script both check required fields, quantity (1-100000) and text length.
   Text is stored as plain text, so nothing typed can run as a spreadsheet formula, and the page never runs typed HTML.
-- **Sign-in**: see "Sign-in" below.
+- **Open access**: see "Access" below.
 
 ## Limits
 - The Requests tab holds data for the form; do not add or delete its rows by hand.
